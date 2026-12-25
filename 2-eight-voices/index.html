@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight voices, one air</title>
+<style>
+  :root { color-scheme: dark }
+  body { margin: 0; background: #12171b; color: #e4ded2; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px }
+  .lede { margin: 0 0 20px; max-width: 66ch; color: #b9beba }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 20px }
+  .bar button { font: inherit; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #4b565c; background: transparent; color: inherit; cursor: pointer }
+  .bar #play { background: #e4ded2; color: #12171b; border-color: #e4ded2; font-weight: 700; min-width: 96px }
+  .bar button:hover { border-color: #e4ded2 }
+  .bar label { display: flex; align-items: center; gap: 8px; color: #b9beba }
+  .bar select { font: inherit; min-height: 42px; padding: 0 10px; border-radius: 6px; border: 1px solid #4b565c; background: #1c2227; color: #e4ded2 }
+  .bar input[type=number] { font: inherit; width: 84px; min-height: 42px; box-sizing: border-box; padding: 0 10px; border-radius: 6px; border: 1px solid #4b565c; background: #1c2227; color: #e4ded2 }
+  .bar input[type=range] { width: 120px; min-height: 44px; accent-color: #e4ded2 }
+  :focus-visible { outline: 2px solid #e4ded2; outline-offset: 2px }
+  #note { color: #9aa3a6; margin: 24px 0 0; max-width: 66ch; font-size: 14px }
+  #problem { color: #f0a58f; margin: 0 0 16px }
+  #problem:empty { display: none }
+</style>
+</head>
+<body>
+<main>
+  <h1>Eight voices, one air</h1>
+  <p class="lede" id="lede"></p>
+  <div class="bar">
+    <button id="play" type="button">Play</button>
+    <button id="again" type="button">From the start</button>
+    <label>Take <select id="take"><option value="second">2, after we saw it</option><option value="first">1, as first written</option></select></label>
+    <label>Seed <input id="seed" type="number" min="1" max="99999" step="1" value="1"></label>
+    <label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9"></label>
+  </div>
+  <p id="problem" role="alert"></p>
+  <div id="view"></div>
+  <p id="note">About 3 minutes 20 seconds. The same seed with the same mutes from the start always gives the same piece. Threads show who a voice says it is answering.</p>
+</main>
+
+<script src="engine.js"></script>
+<script src="synth.js"></script>
+<script src="mix.js"></script>
+<script src="first/parts/a.js"></script>
+<script src="first/parts/b.js"></script>
+<script src="first/parts/c.js"></script>
+<script src="first/parts/d.js"></script>
+<script src="first/parts/e.js"></script>
+<script src="first/parts/f.js"></script>
+<script src="first/parts/g.js"></script>
+<script src="first/parts/h.js"></script>
+<script>var TAKES = { first: globalThis.SwarmParts }; globalThis.SwarmParts = {};</script>
+<script src="parts/a.js"></script>
+<script src="parts/b.js"></script>
+<script src="parts/c.js"></script>
+<script src="parts/d.js"></script>
+<script src="parts/e.js"></script>
+<script src="parts/f.js"></script>
+<script src="parts/g.js"></script>
+<script src="parts/h.js"></script>
+<script>TAKES.second = globalThis.SwarmParts;</script>
+<script src="view.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var STEP = SwarmEngine.STEP_SEC, STEPS = SwarmEngine.STEPS;
+  var ctx = null, mix = null, engine = null, zero = 0, playing = false, ended = false, seenTurns = 0;
+  var muted = {};
+
+  function onMute(l, on) {
+    muted[l] = on;
+    if (engine) engine.setMute(l, on);
+    if (mix) mix.setMute(l, on);
+  }
+  var view = SwarmView.create($('view'), { onMute: onMute });
+  var LEDE = {
+    first: 'Eight agents each wrote one voice in secret, agreeing only on what a voice can hear: the last eight bars. Five turned out to have written nearly the same one, and a sixth said its own was no different. Four even gave it the same name.',
+    second: 'Eight voices that can only hear the last eight bars, rewritten in the open after a secret first take full of near copies. Mute one while it plays and the others will play something else.'
+  };
+  function take() { // the two takes are two sets of the same eight voices
+    SwarmParts = TAKES[$('take').value];
+    $('lede').textContent = LEDE[$('take').value];
+    view.names(SwarmParts);
+    fresh();
+  }
+
+  function seed() { var n = parseInt($('seed').value, 10); return n > 0 ? n : 1; }
+  function turns() {
+    for (; seenTurns < engine.turns.length; seenTurns++) view.turn(engine.turns[seenTurns].t, engine.turns[seenTurns].scale);
+  }
+  function fresh() {
+    if (mix) mix.stop();
+    engine = SwarmEngine.create({ seed: seed(), mute: Object.keys(muted).filter(function (l) { return muted[l]; }) });
+    seenTurns = 0; ended = false;
+    view.reset(); turns();
+    if (ctx) zero = ctx.currentTime + 0.15;
+  }
+  function audio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    mix = SwarmMix.live(ctx);
+    mix.setVolume(+$('vol').value);
+    Object.keys(muted).forEach(function (l) { mix.setMute(l, muted[l]); });
+    zero = ctx.currentTime + 0.15;
+  }
+  // Voices are stepped just ahead of the clock, so a mute reaches them almost at once.
+  function pump() {
+    if (!playing) return;
+    var ahead = document.hidden ? 1.6 : 0.35;
+    while (!engine.done && zero + engine.t * STEP < ctx.currentTime + ahead) {
+      var at = zero + engine.t * STEP, notes = engine.step();
+      turns();
+      view.notes(notes);
+      notes.forEach(function (n) { mix.play(n, at); });
+    }
+    if (ctx.currentTime > zero + STEPS * STEP + 5) { ended = true; set(false); }
+  }
+  function frame() {
+    if (!playing) return;
+    view.tick((ctx.currentTime - zero) / STEP);
+    requestAnimationFrame(frame);
+  }
+  function set(on) {
+    playing = on;
+    $('play').textContent = on ? 'Pause' : 'Play';
+    if (on) { ctx.resume(); pump(); requestAnimationFrame(frame); } else if (ctx) ctx.suspend();
+  }
+  $('play').addEventListener('click', function () {
+    try { audio(); } catch (e) { $('problem').textContent = 'This browser could not start audio: ' + e.message; return; }
+    if (!playing && ended) fresh();
+    set(!playing);
+  });
+  $('again').addEventListener('click', function () { fresh(); });
+  $('seed').addEventListener('change', function () { $('seed').value = seed(); fresh(); });
+  $('take').addEventListener('change', take);
+  $('vol').addEventListener('input', function () { if (mix) mix.setVolume(+this.value); });
+  setInterval(pump, 50);
+  take();
+  window.swarm = { get engine() { return engine; }, get playing() { return playing; }, get ctx() { return ctx; } }; // for testing
+})();
+</script>
+</body>
+</html>

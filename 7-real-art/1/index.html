@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim</title>
+<style>
+:root { color-scheme: light dark; --ground: #f7f6f2; --ink: #191917; }
+@media (prefers-color-scheme: dark) { :root { --ground: #161615; --ink: #e6e4dd; } }
+:root[data-theme="light"] { color-scheme: light; --ground: #f7f6f2; --ink: #191917; }
+:root[data-theme="dark"] { color-scheme: dark; --ground: #161615; --ink: #e6e4dd; }
+* { margin: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-content: center;
+  grid-template-columns: auto auto;
+  column-gap: clamp(2.5rem, 14vw, 11rem);
+  padding: 3rem 1rem;
+  background: var(--ground); color: var(--ink);
+  font: 400 clamp(1.25rem, 0.95rem + 1.4vw, 2rem)/1.75 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+}
+h2 { font: inherit; font-style: italic; margin-bottom: 1.75em; }
+p { white-space: pre-line; }
+</style>
+</head>
+<body>
+<section lang="en">
+<h2>English</h2>
+<p>Kim: Eden?
+Eden: Alan.
+Kim: Alan?
+Alan: Susan.
+Kim: Susan?
+Susan: Ben.
+Kim: Ben?
+Ben: Eden.</p>
+</section>
+<section lang="tr">
+<h2>Türkçe</h2>
+<p>Kim: Eden?
+Eden: Alan.
+Kim: Alan?
+Alan: Susan.
+Kim: Susan?
+Susan: Ben.
+Kim: Ben?
+Ben: Eden.</p>
+</section>
+</body>
+</html>

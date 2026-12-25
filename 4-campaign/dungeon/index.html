@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Only Tax</title>
+<meta name="claude:search" content="A pixel-art dungeon game about an argument. Your sword is a claim about libertarians and the land value tax, and each boss is a serious objection to it. Pick replies that hold, lose hearts for weak ones, or concede and watch your claim get rewritten. Also: philosophy game, debate RPG, political philosophy quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#0f3a40;--deep:#0a272c;--stone:#1c5a61;--bone:#f6f0df;--pink:#ff6b94;--ok:#8fe3b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--bone);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:20px 20px 60px}
+h1,h2,.px{font-family:'Pixelify Sans',monospace;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:40px}h2{font-size:28px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end}
+#hp{font-size:24px;color:var(--pink);letter-spacing:2px;white-space:nowrap}
+#rooms{display:flex;gap:6px;margin:12px 0}#rooms i{flex:1;height:8px;background:var(--stone)}#rooms .won{background:var(--ok)}#rooms .now{background:var(--pink)}
+#hall{background-color:var(--wall);background-image:linear-gradient(var(--deep) 4px,#0000 4px),linear-gradient(90deg,var(--deep) 4px,#0000 4px),linear-gradient(90deg,var(--deep) 4px,#0000 4px);background-size:100% 40px,80px 80px,80px 80px;background-position:0 0,0 0,40px 40px;border-bottom:28px solid var(--stone);display:flex;justify-content:space-between;align-items:end;padding:24px 8% 0;min-height:270px;overflow:hidden}
+#hall svg{display:block;shape-rendering:crispEdges}
+#me{width:22%;max-width:130px}#foe{width:44%;max-width:240px}
+.hurt{animation:hurt .4s steps(4)}@keyframes hurt{25%{transform:translateX(-12px)}50%{transform:translateX(12px);opacity:.3}75%{transform:translateX(-6px)}}
+.dead{opacity:0;transform:translateY(60px);transition:.7s}
+#sword{background:var(--bone);color:#122a2e;padding:14px 56px 14px 18px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%);font-weight:600;font-size:18px;line-height:1.35}
+#sword b{color:#b3123f}#sword small{display:block;font-weight:400;font-size:14px}
+#say{margin:22px 0 14px;max-width:70ch}#say p{margin:8px 0 0}
+#opts{display:grid;gap:10px}
+button{font:16px/1.4 Figtree,sans-serif;text-align:start;min-height:48px;padding:12px 16px;border:2px solid var(--stone);background:var(--wall);color:var(--bone);cursor:pointer}
+button:hover{border-color:var(--bone)}button.go{background:var(--pink);border-color:var(--pink);color:#2b0713;font-weight:600;width:fit-content}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.tag{font-size:24px}.holds{color:var(--ok)}.fails,.partly{color:var(--pink)}.concede{color:var(--bone)}
+a{color:var(--ok)}li{margin-bottom:8px}details{margin-top:24px}summary{cursor:pointer;min-height:44px;font-weight:600}
+@media(max-width:600px){h1{font-size:32px}#hall{min-height:210px}#sword{font-size:16px;padding-inline-start:14px}}
+@media(prefers-reduced-motion:reduce){.hurt{animation:none}.dead{transition:none}}
+</style></head><body><main>
+<div class="top"><h1>The Only Tax</h1><div id="hp" class="px" role="img"></div></div>
+<div id="rooms" aria-hidden="true"></div>
+<div id="hall"><div id="me"></div><div id="foe"></div></div>
+<div id="sword"></div>
+<div id="say" aria-live="polite" tabindex="-1"></div><div id="opts"></div>
+<div id="more"></div>
+</main>
+<script src="bosses.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='only-tax-v1',MAX=6,B=window.BOSSES,SRC=window.SOURCES||[];
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const ME={p:{a:'#c9d6d8',b:'#d8405f',d:'#ff6b94',k:'#0a272c'},g:["......dd",".....ddd","....aaaa","...aaaaa","...akkkk","...aaaak","....aaak","..bbaaaa",".bbbbbbb",".ab.bbbb",".ab.bbbb",".aa.dddd","....bbbb","....bb..","....bb..","...aaa.."]};
+const draw=s=>{let o='';s.g.forEach((r,y)=>[...r+[...r].reverse().join('')].forEach((c,x)=>{if(s.p[c])o+=`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${s.p[c]}"/>`}));return`<svg viewBox="0 0 16 16" aria-hidden="true">${o}</svg>`};
+const fresh=()=>({b:-1,r:0,hp:MAX,cut:{},st:{hp:MAX,cut:{}},picked:null,falls:0});
+let s=fresh();try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.st&&o.b<=B.length)s=o}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const parts=()=>{const c=s.cut,p=(k,d)=>c[k]?[c[k],1]:[d,0],o=[p('what','A land value tax'),[' is ',0],p('only','the only tax'),[' ',0],p('who','a libertarian'),[' can defend without contradicting themselves',0]];const q=['money','owners','size'].filter(k=>c[k]);q.forEach((k,i)=>{o.push([i?(i===q.length-1?' and ':', '):', provided ',0],[c[k],1])});o.push(['.',0]);return o};
+function sword(){const w=$('sword');w.replaceChildren(el('small',Object.keys(s.cut).length?'Your sword, reforged':'Your sword'));for(const[t,n]of parts())w.append(el(n?'b':'span',t))}
+const shuffle=(a,k)=>a.map((x,i)=>[(Math.imul(i+3,2654435761)^Math.imul(k+7,40503))>>>0,x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b};
+const go=f=>{f();save();show();$('say').focus({preventScroll:true})};
+function pick(o){s.picked=o.k+'|'+shuffle(B[s.b].rounds[s.r].opts,s.b*9+s.r).indexOf(o);
+  if(o.k==='fails')s.hp-=2;if(o.k==='partly')s.hp-=1;if(o.k==='concede')s.cut={...s.cut,...o.cut};
+  s.hp=Math.max(0,s.hp);save();show();const t=o.k==='holds'||o.k==='concede'?'foe':'me';if(o.k!=='concede'){$(t).classList.add('hurt');setTimeout(()=>$(t).classList.remove('hurt'),450)}
+  if(s.hp&&s.r===B[s.b].rounds.length-1)$('foe').classList.add('dead')}
+function next(){if(!s.hp){s.hp=s.st.hp;s.cut={...s.st.cut};s.r=0;s.falls++}else if(s.r<B[s.b].rounds.length-1)s.r++;else{s.b++;s.r=0;s.hp=Math.min(MAX,s.hp+1);s.st={hp:Math.max(3,s.hp),cut:{...s.cut}}}s.picked=null}
+const NAME={holds:'It holds.',partly:'It half holds. You lose 1 heart.',fails:'It breaks. You lose 2 hearts.',concede:'You give ground. The sword changes.'};
+function show(){
+  $('hp').textContent='♥'.repeat(s.hp)+'♡'.repeat(MAX-s.hp);$('hp').setAttribute('aria-label',`${s.hp} of ${MAX} hearts`);
+  $('rooms').replaceChildren(...B.map((_,i)=>el('i',null,i<s.b?'won':i===s.b?'now':'')));sword();
+  $('me').innerHTML=draw(ME);const f=$('foe');f.className='';f.innerHTML='';const say=$('say'),op=$('opts');say.replaceChildren();op.replaceChildren();$('more').replaceChildren();
+  if(s.b<0){f.innerHTML=draw(B[0]);say.append(el('h2','Five monsters, one sentence'),el('p','You carry a claim into a dungeon, and the claim is your sword. Each monster is a real objection to it, found by critics who worked without seeing one another.'),el('p','A reply that holds costs nothing. A weak one costs hearts. You can also concede: that is always safe, but it rewrites your sword. Walk out alive, and see what you can still say.'));op.append(btn('Go in',()=>go(()=>{s.b=0}),'go'));return}
+  if(s.b>=B.length){const n=Object.keys(s.cut).length;say.append(el('h2','You walked out with this'),el('p',parts().map(x=>x[0]).join('')),el('p',n?`You gave ground ${n===1?'once':n+' times'}${s.falls?`, and fell ${s.falls===1?'once':s.falls+' times'}`:''}. That isn't losing. The sentence is longer, duller and harder to break.`:'You conceded nothing, so the original sentence is still in your hand.'),el('p',window.VERDICT||''));op.append(btn('Go in again',()=>go(()=>{s=fresh()}),'go'));
+    if(SRC.length){const d=el('details'),u=el('ul');d.append(el('summary','What the monsters were made of'));for(const[t,h,n]of SRC){const l=el('li');if(h){const a=el('a',t);a.href=h;l.append(a)}else l.append(t);if(n)l.append(' '+n);u.append(l)}d.append(u);$('more').append(d)}return}
+  const b=B[s.b],r=b.rounds[s.r],opts=shuffle(r.opts,s.b*9+s.r);f.innerHTML=draw(b);
+  say.append(el('h2',b.name));if(!s.picked){say.append(el('p',r.say));for(const o of opts)op.append(btn(o.t,()=>pick(o)));return}
+  const o=opts[+s.picked.split('|')[1]];say.append(el('p','“'+o.t+'”'),el('p',NAME[o.k],'px tag '+o.k),el('p',o.why));
+  if(!s.hp)say.append(el('p','Your claim lies in pieces on the floor. You can pick it up and try this room again.'));
+  const last=s.r===b.rounds.length-1;op.append(btn(!s.hp?'Try the room again':!last?'It isn’t finished':s.b===B.length-1?'Climb out':'Next room, +1 heart',()=>go(next),'go'))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);const start=d=>{if(d?.st)s=d;show()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>

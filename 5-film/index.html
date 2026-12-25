@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass It On</title>
+<meta name="claude:search" content="A three-minute animated film. A red dot travels without a cut through twenty eight-second worlds, each drawn in code by a different AI agent, with music. Play, pause, seek, watch full screen, or jump to any world. Also: animation, short film, exquisite corpse, generative art.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#17151a;color:#f3efe6;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+#stage{background:#0c0b0e;display:flex;flex-direction:column;justify-content:center;position:relative}
+canvas{display:block;width:100%;max-width:calc((100vh - 76px)*16/9);aspect-ratio:16/9;margin:auto;cursor:pointer}
+#big{position:absolute;inset:0;margin:auto;width:108px;height:108px;border-radius:50%;border:0;background:#ff3b2f;color:#fff;cursor:pointer}#big svg{width:44px;fill:#fff;margin:4px 0 0 8px}
+.bar{display:flex;gap:12px;align-items:center;max-width:1240px;margin:auto;padding:14px 20px;width:100%}
+.bar input{flex:1;height:44px;accent-color:#ff3b2f}button{font:600 16px Figtree,sans-serif;color:inherit;background:none;border:2px solid #57525e;border-radius:22px;min-height:44px;padding:4px 18px;cursor:pointer}button:hover{border-color:#f3efe6}
+:focus-visible{outline:3px solid #ffd9b8;outline-offset:2px}#clock{font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px}h1{font:400 38px/1.1 'Young Serif',Georgia,serif;margin:0 0 8px}p{max-width:66ch;margin:0 0 20px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 16px}#list button{border:0;border-radius:0;padding:0;text-align:start;font-weight:400}#list canvas{max-width:none;margin:0 0 6px}#list b{display:block;font-weight:600}#list .now b{color:#ff8a7f}[hidden]{display:none!important}
+</style></head><body>
+<div id="stage"><canvas id="k" width="1600" height="900" role="img" aria-label="The film"></canvas><button id="big" aria-label="Play the film"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0 20 12 0 24z"/></svg></button></div>
+<div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Position in the film"><span id="clock"></span><button id="full">Full screen</button></div>
+<main><h1>Pass It On</h1><p>Twenty agents drew one world each, at the same time. The only thing they shared was a red dot, which has to leave each world exactly where it enters the next.</p><div id="list"></div></main>
+<script src="film.js"></script>
+<script src="shots/01.js"></script>
+<script src="shots/02.js"></script>
+<script src="shots/03.js"></script>
+<script src="shots/04.js"></script>
+<script src="shots/05.js"></script>
+<script src="shots/06.js"></script>
+<script src="shots/07.js"></script>
+<script src="shots/08.js"></script>
+<script src="shots/09.js"></script>
+<script src="shots/10.js"></script>
+<script src="shots/11.js"></script>
+<script src="shots/12.js"></script>
+<script src="shots/13.js"></script>
+<script src="shots/14.js"></script>
+<script src="shots/15.js"></script>
+<script src="shots/16.js"></script>
+<script src="shots/17.js"></script>
+<script src="shots/18.js"></script>
+<script src="shots/19.js"></script>
+<script src="shots/20.js"></script>
+<script src="cinema.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),C=CINEMA,k=$('k'),c=k.getContext('2d'),notes=C.score();let ctx,out,pos=0,t0=0,on=false,next=0,timer,cur=-1;
+$('seek').max=C.TOTAL;const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const fit=()=>{const w=Math.min(1920,Math.round(k.clientWidth*Math.min(2,devicePixelRatio||1)));if(k.width!==w){k.width=w;k.height=Math.round(w*9/16)}};
+function paint(){fit();c.setTransform(k.width/1600,0,0,k.width/1600,0,0);C.draw(c,pos);$('clock').textContent=mm(pos)+' / '+mm(C.TOTAL);if(document.activeElement!==$('seek')||on)$('seek').value=pos;const n=Math.floor((pos-C.HEAD)/8);if(n!==cur){cur=n;[...$('list').children].forEach((b,i)=>b.classList.toggle('now',i===n))}}
+function pump(){const now=ctx.currentTime;for(;next<notes.length&&t0+notes[next][0]<now+.6;next++){const at=t0+notes[next][0];if(at>now-.05)C.play(ctx,out,notes[next],Math.max(at,now))}}
+function tick(){if(!on)return;pos=Math.min(C.TOTAL,Math.max(0,ctx.currentTime-t0));paint();if(pos>=C.TOTAL){stop();pos=0;return}requestAnimationFrame(tick)}
+async function go(){if(on)return;ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();out=C.bus(ctx);t0=ctx.currentTime+.08-pos;next=notes.findIndex(n=>n[0]>=pos);if(next<0)next=notes.length;on=true;$('play').textContent='Pause';$('big').hidden=true;pump();timer=setInterval(pump,120);tick()}
+function stop(){if(!on)return;on=false;clearInterval(timer);out.gain.setTargetAtTime(0,ctx.currentTime,.03);const o=out;setTimeout(()=>o.disconnect(),300);$('play').textContent='Play'}
+const jump=t=>{const w=on;stop();pos=t;$('big').hidden=true;paint();if(w)go()};
+$('play').onclick=k.onclick=()=>on?stop():go();$('big').onclick=go;$('seek').oninput=()=>jump(+$('seek').value);
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.();p?.catch?.(()=>{})};
+FILM.shots.forEach((s,n)=>{const b=document.createElement('button'),v=document.createElement('canvas'),x=v.getContext('2d'),t=document.createElement('b');v.width=320;v.height=180;x.scale(.2,.2);FILM.frame(x,(n-1)*8+4);t.textContent=s.title;b.append(v,t,s.by);b.onclick=()=>{pos=C.HEAD+(n-1)*8;stop();go();scrollTo({top:0})};$('list').append(b)});
+addEventListener('resize',paint);pos=3;paint();pos=0;$('seek').value=0;document.fonts?.ready.then(()=>{if(!on&&!pos){pos=3;paint();pos=0}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({pos}));hot?.ready?.(d=>{if(d?.pos)jump(d.pos)});
+}
+</script></body></html>

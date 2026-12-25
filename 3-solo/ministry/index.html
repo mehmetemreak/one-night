@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ministry of Things That Don't Exist Yet</title>
+<meta name="claude:search" content="A satirical office that registers things that do not exist. Type an invented thing and get a stamped certificate with its own engraved pattern and the terms for becoming real. Report sightings to move it from fiction to rumour, custom and fact. Also: hyperstition toy, absurd certificate generator, bureaucracy parody.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--g:#ffb800;--ink:#1c1147;--v:#4330d6;--r:#e0213a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1160px;margin:auto;padding:28px 20px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+h1{font:400 40px/1.05 'Abril Fatface',Georgia,serif;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 14px}label{font-weight:600;display:block;margin:20px 0 6px}
+input{width:100%;height:52px;padding:0 14px;font:18px Figtree,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+button{font:600 17px Figtree,sans-serif;min-height:48px;padding:8px 20px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.main{background:var(--ink);color:#fff}form .main{margin-top:12px}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+#cert{position:relative;background:#fff;padding:34px 34px 28px;outline:2px solid var(--v);outline-offset:-14px;overflow:hidden}
+#rose{position:absolute;left:50%;top:46%;width:min(560px,130%);transform:translate(-50%,-50%);opacity:.24}
+#cert>*:not(#rose):not(#stamp){position:relative}
+#no{color:var(--v);font-weight:600;text-align:center}
+#name{font:400 36px/1.12 'Abril Fatface',Georgia,serif;text-align:center;margin:8px 0 18px;overflow-wrap:anywhere;text-wrap:balance}
+dl{margin:0}dt{font-weight:600;color:var(--v);margin-top:12px}dd{margin:0}
+#stamp{position:absolute;right:26px;bottom:26px;border:5px solid var(--r);color:var(--r);font:400 27px/1 'Abril Fatface',Georgia,serif;padding:10px 16px;transform:rotate(-11deg);mix-blend-mode:multiply}
+#stamp.hit{animation:hit .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes hit{from{transform:rotate(9deg) scale(3);opacity:0}}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0}
+#steps span{border-top:8px solid #c98f00;padding-top:4px;font-size:15px}#steps .on{border-color:var(--ink);font-weight:600}
+#office{min-height:3em}#sign{padding-right:170px;min-height:64px}
+ul{list-style:none;padding:0;margin:8px 0 0}li button{width:100%;text-align:start;border-width:0 0 1px;padding:10px 0;display:flex;justify-content:space-between;gap:14px;overflow-wrap:anywhere}li span+span{flex:none;font-weight:400}
+h2{font:400 24px/1.1 'Abril Fatface',Georgia,serif;margin:32px 0 0}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);gap:24px}h1{font-size:34px}#cert{padding:30px 26px 26px}#name{font-size:29px}#sign{padding-right:140px}#stamp{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#stamp.hit{animation:none}}
+</style></head><body><main>
+<div><h1>Ministry of Things That Don't Exist Yet</h1>
+<p>Nothing starts out real. Money, borders and Mondays were all somebody's odd idea until enough people behaved as if they weren't. This office handles the paperwork.</p>
+<form id="f"><label for="t">What doesn't exist yet?</label><input id="t" maxlength="80" autocomplete="off" placeholder="a tax on unfinished sentences"><button class="main">Apply for existence</button></form>
+<h2>Public register</h2><ul id="reg"></ul></div>
+<div><div id="cert" aria-live="polite"><svg id="rose" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+<div id="no"></div><div id="name"></div>
+<dl><dt>It becomes real when</dt><dd id="when"></dd><dt>Until then it is forbidden to</dt><dd id="ban"></dd><dt>Fee</dt><dd id="fee"></dd><dt>Approved by</dt><dd id="sign"></dd></dl><div id="stamp"></div></div>
+<div id="steps"><span>Fiction</span><span>Rumour</span><span>Custom</span><span>Fact</span></div>
+<p id="office"></p><button id="see" class="main">Report a sighting</button> <button id="del">Withdraw it</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='ministry-v1',S=['Fiction','Rumour','Custom','Fact'];
+const when=["someone mentions it in passing and nobody asks what it is.","two people argue about its correct plural.","a person who dislikes it plans their week around it.","somebody claims their grandmother already had one.","it gets a queue.","an expert says it is more complicated than that.","someone apologises for being late because of it.","a shop runs out of it.","a child is told not to touch it.","people complain that it used to be better."];
+const ban=["explain it with a diagram.","call it “a kind of” anything.","ask who is in charge of it.","look at it as though it were new.","put quotation marks around it.","invent it a second time.","defend it with statistics.","say “technically” within two metres of it."];
+const fee=["One conviction, lightly used.","Two minutes of keeping a straight face.","The thing you were about to say.","A coin nobody has checked.","Nothing, payable in advance.","One doubt, non-refundable."];
+const sign=["The Deputy for Premature Objects","The Clerk of Almost","The Acting Under-Secretary of As If","The Inspector of Loose Definitions","The Office Plant, in the Minister's absence"];
+const office=["Status: made up. The Ministry has no opinion, but has opened a folder.","Status: people are saying things. The Ministry can neither confirm it nor find the folder.","Status: everyone does it and nobody knows since when. A small form is now required.","Status: real. The Ministry denies ever having registered it. It has always existed."];
+const stamp=['Not real','Hearsay','Tolerated','Obviously'];
+const hash=t=>{let h=2166136261;for(const c of t.toLowerCase())h=Math.imul(h^c.codePointAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0};
+let s={sel:0,list:[{t:'The eighth day of the week',n:1}]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.list))s=o}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+function rose(h){
+  const a=3+h%7,b=11+(h>>>4)%17,c=.25+(h>>>9)%5*.09,o=[];
+  for(let k=0;k<7;k++){let d='';for(let i=0;i<=720;i++){const x=i*Math.PI/360,r=(185-k*17)*(1-c+c*Math.cos(a*x+k*.35))*(1+.07*Math.sin(b*x));d+=(i?'L':'M')+(r*Math.cos(x)).toFixed(1)+' '+(r*Math.sin(x)).toFixed(1)}o.push(`<path d="${d}Z" fill="none" stroke="${k%2?'#e0213a':'#4330d6'}" stroke-width=".9"/>`)}
+  $('rose').innerHTML=o.join('')}
+function show(hit){
+  const e=s.list[s.sel],none=!e;$('cert').hidden=$('steps').hidden=$('del').hidden=none;$('see').hidden=none||e.n>=3;
+  $('reg').replaceChildren(...s.list.map((x,i)=>{const l=document.createElement('li'),b=document.createElement('button'),p=document.createElement('span'),q=document.createElement('span');p.textContent=x.t;q.textContent=S[x.n];b.append(p,q);b.onclick=()=>{s.sel=i;save();show(true)};l.append(b);return l}));
+  if(none){$('office').textContent='The register is empty. Everything exists, or nothing does.';return}
+  const h=hash(e.t),pick=(a,k)=>a[(h>>>k)%a.length];
+  $('no').textContent='Certificate of pending existence, no. '+h%90000;$('name').textContent=e.t;
+  $('when').textContent=pick(when,2);$('ban').textContent=pick(ban,7);$('fee').textContent=pick(fee,12);$('sign').textContent=pick(sign,17);
+  $('office').textContent=office[e.n];[...$('steps').children].forEach((x,i)=>x.classList.toggle('on',i<=e.n));
+  const st=$('stamp');st.textContent=stamp[e.n];st.classList.remove('hit');if(hit){st.getBoundingClientRect();st.classList.add('hit')}
+  rose(h)}
+$('f').onsubmit=e=>{e.preventDefault();const t=$('t').value.trim();if(!t){$('t').focus();return}
+  const i=s.list.findIndex(x=>x.t.toLowerCase()===t.toLowerCase());if(i>=0)s.sel=i;else{s.list.unshift({t,n:0});s.sel=0}
+  $('t').value='';save();show(true);if(innerWidth<=800)$('cert').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('see').onclick=()=>{const e=s.list[s.sel];if(e&&e.n<3){e.n++;save();show(true)}};
+$('del').onclick=()=>{s.list.splice(s.sel,1);s.sel=0;save();show(false)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s,t:$('t').value}));
+const start=d=>{if(d?.s)s=d.s;if(d?.t)$('t').value=d.t;show(false)};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>

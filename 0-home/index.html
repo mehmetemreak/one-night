@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Night</title>
+<meta name="claude:search" content="A homepage styled as a DVD main menu from 2077: a silver screen with a huge spinning disc that plays whatever you point at. Play the recap, pick a scene, open the deleted scenes, change language. Also: portfolio menu, disc menu, bouncing logo screensaver.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#c6ccd1;--ink:#101418;--hi:#d8ff36;--soft:#3e484f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(100deg,#d9dde0,#b9c1c7 55%,#d2d7db);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+#screen{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;overflow:hidden;position:relative}
+#menu{padding:5vh 0 5vh 5vw;position:relative;z-index:2}
+h1{font:400 clamp(30px,4.6vw,66px)/1 'Krona One',sans-serif;margin:0 0 6px;letter-spacing:-.03em}
+#sub{margin:0 0 4vh;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+li a,li button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:44px;padding:9px 16px;border:0;background:none;color:inherit;font:600 19px/1.3 Figtree,sans-serif;text-align:start;text-decoration:none;cursor:pointer;border-radius:22px}
+.big li a,.big li button{font:400 clamp(17px,1.75vw,25px)/1.3 'Krona One',sans-serif;padding-block:13px;border-radius:30px}
+li span{font:400 15px/1.3 Figtree,sans-serif;color:var(--soft);text-align:end}
+li .on,li a:focus-visible,li button:focus-visible{background:var(--ink);color:var(--hi);outline:0}.on span{color:#c9d2d8}
+#list:not(.big){max-height:55vh;overflow-y:auto;scrollbar-width:thin}
+#hint{margin:3vh 0 0 16px;color:var(--soft);font-size:15px}
+#disc{position:relative;width:min(118vh,72vw);aspect-ratio:1;justify-self:start;margin-left:3vw;border-radius:50%;background:#8d969d;box-shadow:0 30px 80px #0005,inset 0 0 0 2px #fff8}
+#pic{position:absolute;inset:2.2%;border-radius:50%;overflow:hidden;background:#0b0b0d}#pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pic img{opacity:0;transition:opacity .35s}#pic img.show{opacity:1}
+#shine{position:absolute;inset:0;border-radius:50%;mix-blend-mode:screen;opacity:.62;background:conic-gradient(from 20deg,#0000 0 6%,#ff5f8f 9%,#ffd23f 11%,#6dffb0 13%,#4fc3ff 15%,#a07bff 17%,#0000 21% 53%,#a07bff 57%,#4fc3ff 59%,#6dffb0 61%,#ffd23f 63%,#ff5f8f 65%,#0000 70%);animation:spin 26s linear infinite}
+#groove{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 5px,#ffffff12 5px 6px)}
+#hub{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#c6ccd1 0 27%,#8b959c 27.5% 29%,#dfe4e7 29.5% 45%,#aab3b9 45.5% 46.5%,#e9edefcc 47% 69%,#fff8 69.5% 71%,#0000 71.5%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+#over{position:fixed;inset:0;z-index:5;background:#0b0b0d;display:flex;flex-direction:column}#over>button{align-self:flex-start;margin:10px;min-height:44px;padding:8px 20px;border:0;border-radius:22px;background:var(--hi);color:var(--ink);font:600 17px Figtree,sans-serif;cursor:pointer}#over iframe,#over video{flex:1;width:100%;border:0;min-height:0}#over iframe{background:#fff}
+#idle{position:fixed;inset:0;z-index:9;background:#0a0c0e;cursor:pointer}#logo{position:absolute;left:0;top:0;font:400 clamp(26px,5vw,60px)/1 'Krona One',sans-serif;white-space:nowrap;letter-spacing:-.03em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:800px){#screen{grid-template-columns:minmax(0,1fr);align-content:start}#disc{order:-1;width:112vw;margin:-46vw 0 0 -6vw}#hub{inset:39%}#menu{padding:22px 16px 40px}#sub{margin-bottom:18px}#list:not(.big){max-height:none}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){#shine{animation:none}}
+</style></head><body>
+<div id="screen"><main id="menu"><h1>One Night</h1><p id="sub"></p><ul id="list"></ul><p id="hint"></p></main>
+<div id="disc" aria-hidden="true"><div id="pic"><video id="loop" src="loop.mp4" autoplay muted loop playsinline></video><img id="i1" alt=""><img id="i2" alt=""></div><div id="groove"></div><div id="shine"></div><div id="hub"></div></div></div>
+<div id="over" hidden><button id="back"></button></div><div id="idle" hidden><div id="logo">ONE NIGHT</div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={en:{sub:'24 to 25 December. Forty agents, one viewer.',play:'Play the night',scenes:'Scene selection',del:'Deleted scenes',lang:'Languages',snd:'Sound',repo:'Source files',on:'On',off:'Off',back:'Back',hint:'Arrow keys to move, Enter to choose, Esc to go back.',warn:'Implies a child’s death'},
+tr:{sub:'24 Aralık’ı 25 Aralık’a bağlayan gece. Kırk ajan, bir izleyici.',play:'Geceyi oynat',scenes:'Sahne seçimi',del:'Silinmiş sahneler',lang:'Diller',snd:'Ses',repo:'Kaynak dosyalar',on:'Açık',off:'Kapalı',back:'Geri',hint:'Gezinmek için ok tuşları, seçmek için Enter, dönmek için Esc.',warn:'Bir çocuğun ölümünü ima eder'}};
+const SC=[['Leave the Third Out','../1-quartet/index.html','quartet','Music','Müzik'],['Eight voices, one air','../2-eight-voices/index.html','eight','Music','Müzik'],['After You','../3-solo/after-you/index.html','after','Toy','Oyuncak'],['Bait','../3-solo/bait/index.html','bait','Questions','Sorular'],['Ministry of Things That Don’t Exist Yet','../3-solo/ministry/index.html','ministry','Office','Daire'],['Who says “only”?','../4-campaign/map/index.html','map','Map','Harita'],['The Only Tax','../4-campaign/dungeon/index.html','tax','Game','Oyun'],['Pass It On','../5-film/watch/index.html','film','Film, 2:58','Film, 2:58'],['The one who remembers','../6-print/index.html','print','Print','Baskı'],['Kim','../7-real-art/show/kim/index.html','kim','Text, 1 min','Metin, 1 dk'],['Normal Time','../7-real-art/show/time/index.html','time','Text, 58 min','Metin, 58 dk'],['In this house','../8-one-more/c/index.html','house','Text, 1 min','Metin, 1 dk'],['Geçmiş Zaman','redacted/index.html','','Redacted','Sansürlü'],['Not for You','../9-not-for-you/index.html','bits','Film, 1:46','Film, 1:46']];
+const DL=[['5 U.S.C. § 8107','../7-real-art/2/index.html','d2','Sound','Ses'],['Five Turns','../7-real-art/4/index.html','d4','Image','Görüntü'],['Chamizal','../7-real-art/5/index.html','d5','Slow text','Yavaş metin'],['bosses.js','../7-real-art/6/index.html','d6','Comparison','Karşılaştırma'],['36/457','../8-one-more/b/index.html','db','Equation','Denklem'],['Statement / İfade','../8-one-more/a/index.html','','','']];
+let L='en',snd=true,page='main',sel=0,ac,flip=0,idle,raf,busy=false;
+try{const o=JSON.parse(localStorage.getItem('dvd-2077'));if(o){L=o.L==='tr'?'tr':'en';snd=o.snd!==false}}catch{}
+const keep=()=>{try{localStorage.setItem('dvd-2077',JSON.stringify({L,snd}))}catch{}};
+const blip=(f,l=.07)=>{if(!snd||!navigator.userActivation?.hasBeenActive)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0005,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l)}catch{}};
+const pic=n=>{const a=$(flip?'i1':'i2'),b=$(flip?'i2':'i1');if(!n){a.className=b.className='';return}if(b.dataset.n===n&&b.className)return;a.dataset.n=n;a.onload=()=>{if(a.dataset.n===n){a.className='show';b.className='';}};a.src='p/'+n+'.jpg';flip=1-flip};
+function items(){const t=T[L],k=L==='tr'?4:3;
+ if(page==='main')return[{t:t.play,p:'recap',s:'0:45',f:()=>open('video','../10-recap/recap.mp4')},{t:t.scenes,s:SC.length,f:()=>go('scenes')},{t:t.del,s:DL.length,f:()=>go('del')},{t:t.lang,s:L==='tr'?'Türkçe':'English',f:()=>go('lang')},{t:t.snd,s:snd?t.on:t.off,f:()=>{snd=!snd;keep();draw()}},{t:t.repo,s:'GitHub',h:'https://github.com/mehmetemreak/one-night'}];
+ const b={t:t.back,f:()=>go('main')};
+ if(page==='scenes')return[...SC.map(x=>({t:x[0],s:x[k],p:x[2],h:x[1]})),b];
+ if(page==='del')return[...DL.map(x=>({t:x[0],s:x[k]||t.warn,p:x[2],f:()=>open('iframe',x[1],x[0])})),b];
+ return[{t:'English',f:()=>{L='en';keep();go('main')}},{t:'Türkçe',f:()=>{L='tr';keep();go('main')}},b]}
+let I=[];
+function draw(focus){I=items();document.documentElement.lang=L;$('sub').textContent=T[L].sub;$('hint').textContent=T[L].hint;$('back').textContent=T[L].back;const u=$('list');u.className=page==='main'||page==='lang'?'big':'';
+ u.replaceChildren(...I.map((x,i)=>{const l=document.createElement('li'),e=document.createElement(x.h?'a':'button'),s=document.createElement('span');e.append(x.t);if(x.s!=null){s.textContent=x.s;e.append(s)}if(x.h){e.href=x.h;e.target='_blank';e.rel='noopener'}else e.onclick=()=>{blip(660,.14);x.f()};e.onpointerenter=v=>{if(v.pointerType==='mouse')mark(i)};e.onfocus=()=>mark(i);l.append(e);return l}));
+ sel=Math.min(sel,I.length-1);mark(sel,1);if(focus)u.children[sel].firstChild.focus({preventScroll:true})}
+function mark(i,q){if(i!==sel&&!q)blip(330+i*18);sel=i;[...$('list').children].forEach((l,j)=>l.firstChild.classList.toggle('on',j===i));pic(I[i].p)}
+function go(p){const from=page;page=p;sel=p==='main'?{scenes:1,del:2,lang:3}[from]||0:0;draw(true)}
+function open(tag,src,name){const e=document.createElement(tag);e.src=src;e.title=name||T[L].play;if(tag==='video'){e.controls=e.autoplay=e.playsInline=true;e.onended=shut}$('over').append(e);$('over').hidden=false;$('loop').pause();busy=true;$('back').focus()}
+function shut(){if(!busy)return;$('over').lastChild.remove();$('over').hidden=true;busy=false;$('loop').play().catch(()=>{});wake();$('list').children[sel].firstChild.focus()}
+$('back').onclick=shut;
+addEventListener('keydown',e=>{const was=!$('idle').hidden;wake();if(was){e.preventDefault();return}if(e.key==='Escape'){busy?shut():page!=='main'&&go('main');return}if(busy)return;const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(sel+d+I.length)%I.length,x=$('list').children[n].firstChild;x.focus()}});
+/* leave it alone for 25 seconds */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wake(){clearTimeout(idle);if(!$('idle').hidden){$('idle').hidden=true;cancelAnimationFrame(raf)}if(!calm&&!busy)idle=setTimeout(rest,25000)}
+function rest(){if(busy||document.hidden)return wake();$('idle').hidden=false;const l=$('logo'),C=['#d8ff36','#ff7a59','#7fd6ff','#ffffff','#ffb8e0'];let x=innerWidth*.3,y=innerHeight*.4,dx=140,dy=110,c=0,p=performance.now();l.style.color=C[0];
+ const f=n=>{const s=Math.min(.05,(n-p)/1000);p=n;x+=dx*s;y+=dy*s;const w=innerWidth-l.offsetWidth,h=innerHeight-l.offsetHeight;let a=0;if(x<0||x>w){dx=x<0?140:-140;x=Math.max(0,Math.min(w,x));a++}if(y<0||y>h){dy=y<0?110:-110;y=Math.max(0,Math.min(h,y));a++}if(a){l.style.color=C[++c%5];if(a>1)blip(880,.5)}l.style.transform=`translate(${x}px,${y}px)`;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+for(const v of['pointerdown','pointermove','wheel'])addEventListener(v,wake,{passive:true});
+draw();wake();
+}
+</script></body></html>

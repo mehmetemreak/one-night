@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamizal</title>
+<style>
+:root{color-scheme:light dark;--paper:#fafaf8;--ink:#141414}
+@media (prefers-color-scheme:dark){:root{--paper:#131313;--ink:#dededa}}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/25px "Times New Roman",Times,"Liberation Serif",serif}
+main{box-sizing:border-box;width:100%;max-width:668px;margin:0 auto;padding:6vh 24px 8vh}
+p{margin:0;text-wrap:pretty;padding-left:1.7em;text-indent:-1.7em}
+p b{display:inline-block;width:1.7em;text-indent:0;font-weight:400}
+p.q{margin-top:12px}
+p.q:first-child{margin-top:0}
+button{all:unset;cursor:pointer;text-indent:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+button:disabled{cursor:auto;text-decoration:none}
+#land{position:relative;margin-top:44px;-webkit-user-select:none;user-select:none}
+#land div{position:absolute;inset:0}
+#land span{display:block;white-space:nowrap}
+#land svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#water{fill:none;stroke:var(--paper);stroke-width:6}
+#line{fill:none;stroke:var(--ink);stroke-width:1}
+small{display:block;margin-top:52px;font-size:13px;line-height:19px}
+</style>
+</head>
+<body>
+<main>
+<p class="q"><b>Q.</b>When the change took place was it slow or violent?</p>
+<p><b>A.</b>The change was violent, and destroyed the trees, crops, and houses.</p>
+<p><b>A.</b>As I said before, it was sometimes slow and sometimes violent, and with such force that the noise of the banks falling seemed like the boom of cannon, and it was frightful.</p>
+<p><b>A.</b>I can not appreciate what is meant by slow or violent, but sometimes as much as fifty yards would be washed away at certain points in a day.</p>
+<p class="q"><b>Q.</b>Explain how you know what you have stated.</p>
+<p><b>A.</b>Because the violent changes of the river in 1864 caused considerable alarm to the city, and the people went to the banks of the river and pulled down trees and tried to check the advance of the waters. I was there sometimes to help and sometimes simply to observe. I helped to take out furniture from houses in danger and to remove beams of houses, etc.</p>
+<p class="q"><b>Q.</b>Of the changes of the river that you have mentioned, were they all perceptible to the eye?</p>
+<p><b>A.</b><button id="yes" type="button">Yes, sir.</button></p>
+
+<div id="land">
+<div id="south" lang="es">La línea divisoria será siempre la fijada en dicho Tratado y seguirá el centro del canal normal de los citados ríos, a pesar de las alteraciones en las riberas o en el curso de esos ríos, con tal que dichas alteraciones se efectúen por causas naturales como la corrosión lenta y gradual y el depósito del aluvión, y no por el abandono del canal existente del río y la apertura de uno nuevo.</div>
+<div id="north" lang="en">The dividing line shall forever be that described in the aforesaid Treaty and follow the center of the normal channel of the rivers named, notwithstanding any alterations in the banks or in the course of those rivers, provided that such alterations be effected by natural causes through the slow and gradual erosion and deposit of alluvium and not by the abandonment of an existing river bed and the opening of a new one.</div>
+<svg aria-hidden="true"><path id="water"/><path id="line"/></svg>
+</div>
+
+<small>Rio Grande at El Paso. Testimony of different witnesses in the award of June 15, 1911, assembled from excerpts and not checked against the original. Convention of November 12, 1884, Article I.</small>
+</main>
+<script>
+(function(){
+var LH=32, V=0.5;            // no point of the bank ever moves faster than V, in px per second
+var $=function(i){return document.getElementById(i)};
+var land=$('land'),south=$('south'),north=$('north'),svg=land.querySelector('svg'),water=$('water'),line=$('line'),yes=$('yes');
+var es=south.textContent.trim().split(/\s+/), en=north.textContent.trim().split(/\s+/);
+var KEY='chamizal', s={t:0,sworn:null}, W=0, H=0;
+try{var o=JSON.parse(localStorage.getItem(KEY)); if(o&&o.t>=0) s=o}catch(e){}
+function save(){try{var k=JSON.parse(localStorage.getItem(KEY)); if(k&&k.sworn!=null) s.sworn=k.sworn; localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+// where the middle of the channel is, after t seconds in front of a witness. it only goes south.
+function y(u,t){
+  var a=.0085,b=.0137,p=9.1*u+.6,q=17.3*u+2.2;
+  return LH*(1.25+.62*Math.sin(5.6*u+.4)+.3*Math.sin(12.7*u+1.9)+.12*Math.sin(29*u))
+    +V*(.55*t+.25/a*(Math.cos(p-a*t)-Math.cos(p))+.2/b*(Math.cos(q)-Math.cos(q+b*t)));
+}
+function trace(t){
+  var r=[],n=Math.ceil(W/5);
+  for(var i=0;i<=n;i++) r.push((W*i/n).toFixed(2)+' '+Math.min(H+16,y(i/n,t)).toFixed(3));
+  return r;
+}
+// break words into exactly n full lines, as evenly as they allow; w = word widths at size 1, M = measure at size 1
+function lines(w,sp,n,M){
+  var L=w.length, INF=1e15, c=[], f=[], i,j,k;
+  for(k=0;k<=n;k++){c.push(new Array(L+1).fill(INF));f.push([])}
+  c[0][0]=0;
+  for(k=1;k<=n;k++) for(i=0;i<L;i++) if(c[k-1][i]<INF){
+    var len=-sp;
+    for(j=i;j<L;j++){
+      len+=w[j]+sp; if(len>M) break;
+      var g=j-i, e=g?(M-len)/g:M, v=c[k-1][i]+e*e*(g||1);
+      if(v<c[k][j+1]){c[k][j+1]=v;f[k][j+1]=i}
+    }
+  }
+  if(c[n][L]>=INF) return null;
+  var out=[]; for(k=n,j=L;k>0;k--){i=f[k][j];out.unshift([i,j]);j=i}
+  return out;
+}
+function put(el,words,br,size,m){
+  el.textContent='';
+  br.forEach(function(q){
+    var d=document.createElement('span'), t=words.slice(q[0],q[1]).join(' '); d.textContent=t;
+    if(q[1]-q[0]>1) d.style.wordSpacing=((W-m(t)*size)/(q[1]-q[0]-1))+'px';
+    el.appendChild(d); el.appendChild(document.createTextNode(' '));
+  });
+}
+function layout(){
+  W=land.clientWidth; if(W<60) return;
+  var cx=document.createElement('canvas').getContext('2d');
+  cx.font='100px '+getComputedStyle(land).fontFamily;
+  var m=function(x){return cx.measureText(x).width/100}, sp=m(' '), we=es.map(m), wn=en.map(m);
+  // the number of lines, and the size at which both languages just fill it
+  var want=Math.max(20,Math.min(27,W/22)), best=null;
+  for(var n=3;n<=24;n++){
+    var lo=8,hi=60,i;
+    for(i=0;i<14;i++){var mid=(lo+hi)/2; if(lines(we,sp,n,W/mid)&&lines(wn,sp,n,W/mid)) lo=mid; else hi=mid}
+    if(lo>8&&(!best||Math.abs(lo-want)<Math.abs(best.z-want))) best={n:n,z:lo};
+  }
+  if(!best) return;
+  var z=best.z-.02;
+  LH=Math.round(z*1.24); land.style.fontSize=z+'px'; land.style.lineHeight=LH+'px';
+  put(south,es,lines(we,sp,best.n,W/z),z,m); put(north,en,lines(wn,sp,best.n,W/z),z,m);
+  H=best.n*LH; land.style.height=H+'px';
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  draw();
+}
+function draw(){
+  var r=trace(s.t), b=s.sworn===null?r:trace(s.sworn), d=b.join(',').replace(/ /g,'px ').replace(/,/g,'px,')+'px';
+  north.style.clipPath='polygon(-9px -9px,'+'-9px '+b[0].split(' ')[1]+'px,'+d+','+(W+9)+'px '+b[b.length-1].split(' ')[1]+'px,'+(W+9)+'px -9px)';
+  south.style.clipPath='polygon(-9px 9999px,'+'-9px '+b[0].split(' ')[1]+'px,'+d+','+(W+9)+'px '+b[b.length-1].split(' ')[1]+'px,'+(W+9)+'px 9999px)';
+  water.setAttribute('d','M'+r.join('L'));
+  if(s.sworn!==null){line.setAttribute('d','M'+b.join('L'));yes.disabled=true}
+}
+yes.onclick=function(){ if(s.sworn===null){s.sworn=s.t;save();draw()} };
+
+// below the last line there is nothing left to carry
+function past(){for(var i=0;i<=20;i++) if(y(i/20,s.t)<H+6) return false; return true}
+var last=0, saved=0;
+function run(now){
+  var dt=(now-last)/1000; last=now;
+  if(H&&!document.hidden&&dt>0&&dt<.5&&!past()){
+    s.t+=dt; draw();
+    if(now-saved>1000){saved=now;save()}
+  }
+  requestAnimationFrame(run);
+}
+new ResizeObserver(function(){if(land.clientWidth!==W) layout()}).observe(land);
+layout(); requestAnimationFrame(run);
+})();
+</script>
+</body>
+</html>

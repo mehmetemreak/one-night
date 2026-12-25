@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Normal Time</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;color:#000}
+body{font-family:Arial,Helvetica,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%}
+#say{padding:26px 20px 0;overflow-y:auto}
+#say p{font-size:21px;line-height:1.36;max-width:27em;white-space:pre-line}
+#form{padding:0 20px 14px;font-size:12px;width:100%}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid #a8a8a8;height:clamp(14px,2.35dvh,23px);font-weight:400;text-align:left;color:#6b6b6b;line-height:1;white-space:nowrap}
+thead th{color:#6b6b6b;border-bottom:1px solid #000}
+th:first-child{width:43%}
+thead th+th{font-size:.92em}
+td,thead th+th{text-align:right;padding-right:3px}
+.on{color:#000;font-weight:700}
+td{color:#1b2f9e;font-size:1.25em;line-height:.6}
+tfoot tr:first-child th,tfoot tr:first-child td{border-top:1px solid #000}
+tfoot th{color:#000}
+tfoot tr+tr td{color:#000;font-size:1em}
+#law{color:#6b6b6b;padding-top:7px;font-size:11px;line-height:1.3}
+@media (min-aspect-ratio:1/1){
+ body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #say{order:2;padding:min(17vh,150px) 5vw 20px 4vw}
+ #say p{font-size:clamp(18px,1.9vw,29px)}
+ #form{align-self:center;padding:10px 2vw 10px 5vw;font-size:clamp(9.5px,1.75vh,15px)}
+ th,td{height:clamp(12px,3.5vh,32px)}
+ #law{font-size:clamp(9px,1.5vh,12px)}
+}
+</style>
+</head>
+<body>
+<main id="say" aria-live="polite"><p id="p"></p></main>
+<section id="form" aria-label="Care diary">
+<table><thead><tr><th>Care diary, day 1 of 14</th><th>Morning</th><th>Midday</th><th>Evening</th><th>Night</th></tr></thead>
+<tbody id="b"></tbody>
+<tfoot><tr><th>Total minutes</th><td colspan="4" id="sum"></td></tr>
+<tr><th>Required, care level I</th><td colspan="4">more than 45</td></tr></tfoot></table>
+<p id="law">Only the acts listed are counted. German Long-Term Care Insurance Act, §§ 14, 15, as in force until 31 December 2016.</p>
+</section>
+<script>
+// Each beat: [seconds, words]. The beats of a counted act add up to the minutes it is entered for,
+// with one exception.
+var DAY=[
+{col:0,beats:[
+[9,"The insurance wants a diary. Everything I do for him, and how many minutes it took. Fourteen days."],
+[9,"He has read it twice. He wants to know who does the timing."],
+[6,"I said I would look at the kitchen clock."],
+[5,"The kitchen clock, he said."],
+[15,"So we are using his watch. For thirty-one years he stood behind people in a shirt factory with it and wrote down what they took. The dial has a hundred divisions to the minute, not sixty."],
+[10,"He holds it in the right hand. The left has done nothing since the stroke in March."],
+[5,"Ready, he says."]]},
+
+{act:'Getting up',col:0,write:2,beats:[
+[13,"Knees up. The right one he does, the left one I do."],
+[17,"My hand goes under the shoulder blade. Never pull on the arm. It slides out of the socket and he only notices in the evening."],
+[14,"Over, onto the left side."],
+[16,"Legs off the edge of the bed. Their weight brings the rest of him up, if he lets it."],
+[22,"He is sitting. He has gone grey. That passes."],
+[13,"My foot against his left foot, my knee against his left knee."],
+[9,"On three. He does the counting."],
+[16,"Up."]]},
+
+{col:0,beats:[
+[6,"Two minutes, he says. Write it down."],
+[5,"The pen is in the kitchen."],
+[14,"He stands there and holds on to the wardrobe."],
+[7,"Fetching the pen, he says. Where does that go?"],
+[6,"Nowhere. It isn't on the list."]]},
+
+{act:'Walking',col:0,write:1,beats:[
+[9,"Eleven steps to the bathroom."],
+[21,"The right foot steps. The left one he swings round from the hip."],
+[12,"The threshold. The toe catches. Yesterday it caught in the same place."],
+[18,"I have him by the back of the trousers."]]},
+
+{act:'Emptying bowel or bladder',col:0,write:3,beats:[
+[14,"Turn. Basin. He has it, I let go of him and pull the trousers down."],
+[9,"Sitting. He sits for this now."],
+[8,"You needn't put that in, he says."],
+[6,"There's no column for it, I say."],
+[27,"We wait."],
+[14,"In the factory they had five per cent, he says. Personal needs. Twenty-four minutes a shift."],
+[10,"And if someone needed longer, I say."],
+[9,"Then he was a slower worker."],
+[21,"Now."],
+[17,"Paper. He does that himself, with the right hand, leaning over so far that I hold him by the shoulder."],
+[13,"Up. He has the basin again."],
+[17,"Trousers."],
+[15,"Flush."]]},
+
+{act:'Washing',col:0,write:11,beats:[
+[9,"He is on the stool, with his back to the heater."],
+[14,"Water in the basin. He tests it, with the right hand. The left would be scalded and not report it."],
+[21,"Pyjama jacket off. The good arm first, then round the back, then the bad arm."],
+[22,"Face. He does that."],
+[13,"He washes the right half of it twice and the left half not at all, and hands me the cloth."],
+[17,"I do the left half."],
+[19,"Behind the ears. Neck."],
+[5,"Not so fast, he says."],
+[5,"Did I hurt you, I say."],
+[7,"You're at a hundred and fifteen, he says."],
+[20,"That was the other half of his job. You stand behind a woman with the watch, and you also judge how hard she is working. A hundred is normal. Quick and sure is a hundred and twenty. Someone who drags is an eighty."],
+[17,"Then you multiply. If she takes two minutes at a hundred and twenty, the job is worth two point four. If she takes two minutes at eighty, it's worth one point six."],
+[6,"Who decides what's normal, I say."],
+[8,"I did, he says."],
+[27,"Right arm. From the hand up to the shoulder."],
+[9,"Armpit."],
+[15,"Left arm. An arm weighs four kilos. You find that out when somebody else's is lying in your hand."],
+[20,"The fist doesn't open if you pull at the fingers. Bend the wrist down, and it opens."],
+[21,"Dry the palm. It is shut all day and goes sour."],
+[21,"Chest. The fold under the belly."],
+[37,"Back."],
+[8,"They slowed down when I came, he says. All of them."],
+[6,"Of course they did, I say."],
+[9,"So I took off fifteen. From everybody."],
+[7,"And the ones who hadn't slowed down?"],
+[8,"From everybody, he says."],
+[23,"Fresh water."],
+[12,"He keeps the watch out of the wet, up beside his ear."],
+[8,"Six point eight, he says."],
+[14,"Up again. He has the rail. I have one arm round him and the cloth in the other hand."],
+[26,"He does the front himself. I look at the towel rail."],
+[25,"I do the back."],
+[10,"His right leg starts to shake. It is the good one. It has been working for two since March."],
+[7,"Sit."],
+[22,"Right leg."],
+[22,"Left leg. It is colder than the other one."],
+[9,"I can feel that, he says. Between the toes."],
+[19,"I do it again and he shuts his eyes and says when. He is right four times out of five."],
+[33,"Dry. The towel goes under the heel last."],
+[12,"I do the creases again. Skin that stays wet there is open in a week."],
+[14,"Cloth out, basin out."],
+[33,"Clean towel round his shoulders so he doesn't get cold."]]},
+
+{act:'Cleaning teeth',col:0,write:1,beats:[
+[9,"I put the paste on. That's my part."],
+[24,"He brushes."],
+[13,"It runs out of the left corner of his mouth and down. I hold the cup under it."],
+[14,"Rinse. The left cheek as well. There is still bread in it from last night."]]},
+
+{act:'Shaving',col:0,write:5,beats:[
+[10,"With an electric razor this would take two minutes. He won't have one in the house. That was so before there was a form."],
+[26,"Foam."],
+[31,"Right cheek. Downwards."],
+[17,"Left cheek. It hangs. I pull it tight towards the ear with two fingers."],
+[23,"Again, from the ear."],
+[22,"Upper lip. He draws it down over his teeth, and half of it comes."],
+[4,"Don't talk now, I say."],
+[11,"There was one on buttonholes, he says. Third machine from the window. I put her at eighty-five."],
+[4,"Hold still."],
+[9,"She was at a hundred. At least a hundred."],
+[27,"Chin."],
+[5,"Why eighty-five, then, I say."],
+[8,"The shirt was too expensive."],
+[33,"Throat. Upwards."],
+[6,"Did she know?"],
+[9,"She could do sums, he says."],
+[26,"Under the jaw, once more, against the grain."],
+[29,"Cold cloth. One cut, very small. He doesn't feel it, it's on the left."]]},
+
+{act:'Combing',col:0,write:1,beats:[
+[13,"Water on the comb."],
+[19,"His parting is on the left. From where I stand that is the right, and I get it wrong."],
+[17,"Again."],
+[11,"He looks in the mirror until it's fogged."]]},
+
+{act:'Dressing',col:0,beats:[
+[9,"Everything lies on the bed in the order it goes on."],
+[31,"Underpants, trousers. The left leg first. What's bad goes in first and comes out last."],
+[24,"Both as far as the knees. The rest has to wait until he stands."],
+[13,"He wanted the other trousers. The other trousers are in the wash."],
+[17,"He goes on wanting them while I do the second leg."],
+[40,"Socks. The left foot curls up as soon as it's touched. I hold it until it stops."],
+[24,"The seam must not lie under the toes. He wouldn't say anything, and at noon there'd be a blister."],
+[22,"Vest, the bad arm, the head, the good arm."],
+[20,"Shirt. I put my own hand up through the cuff and fetch his."],
+[25,"Pull it up over the shoulder. Round the back. Now he can find the other sleeve by himself."],
+[13,"Nineteen minutes, he says. A shirt, from the first seam to the folding. Without the cutting."],
+[9,"It was twenty-two when I started there, he says."],
+[17,"He looks down at the collar and turns the point of it over. Then the other one."],
+[6,"I start on the buttons."]]},
+
+{col:0,beats:[
+[6,"Leave that, he says."],
+[8,"He puts the watch on his knee and presses it."],
+[21,"He begins at the bottom, where he can see it. He holds the edge with two fingers and pushes with the thumb."],
+[12,"One."],
+[15,"Two."],
+[13,"Three."],
+[21,"The fourth goes in and comes out again."],
+[9,"Four."],
+[9,"Five. He has his chin on his chest to see."],
+[3,"Six. The watch."],
+[8,"One point eight, he says. In June it was six."],
+[7,"When do you do that, I say."],
+[6,"Nights."],
+[9,"That's very good, I say, and it is."],
+[9,"When somebody comes to look, I say, you leave them open."],
+[17,"He puts the watch back in his hand."]]},
+
+{act:'Dressing',col:0,write:8,beats:[
+[23,"Stand. Trousers up, shirt in, all the way round."],
+[13,"Belt. He has a hole of his own in it now, made with a nail."],
+[11,"Sit."],
+[38,"The splint goes on before the shoe. Heel right down into it, ankle strap, calf strap. Too loose and the toe drops. Too tight and the foot goes blue."],
+[24,"Right shoe. He stamps into it."],
+[43,"Left shoe. The heel goes in with the spoon. Then feel with a finger whether the toes are lying flat."],
+[14,"Velcro. He looks at the wall while I do that."],
+[22,"Cardigan. The bad arm again, my hand up the sleeve again."],
+[10,"It hasn't got buttons. I bought it for that."],
+[12,"Up."]]},
+
+{col:0,beats:[
+[7,"Eight, he says. With the buttons it would have been ten."],
+[24,"He walks to the kitchen by himself, with the stick. I walk behind him with both hands out and don't touch him."],
+[6,"You're doing nothing, he says."],
+[6,"I know, I say."]]},
+
+{act:'Cutting up food',col:0,write:2,beats:[
+[26,"Two slices of bread. Butter, right to the edge."],
+[17,"Liver sausage. The skin comes off first."],
+[24,"In strips, then across. The size of what fits between a thumb and a finger."],
+[19,"The egg. Top off, shell off, into the small bowl."],
+[17,"Coffee, half a cup. A full one he can't carry to his mouth."],
+[17,"I put it all on the right side. What's on the left he leaves, and says there wasn't any."]]},
+
+{col:0,beats:[
+[9,"He eats by himself. That is a nought."],
+[18,"What have you got, he says."],
+[8,"Thirty-four, I say."],
+[15,"He does the rest of the day in his head. Midday, five. Evening, six."],
+[7,"Forty-five, he says."],
+[9,"It has to be more than forty-five, I say."],
+[12,"I can read."],
+[23,"He eats."],
+[11,"Two hundred and forty-four euros a month, I say. From forty-six."],
+[8,"You could be slower, he says."],
+[8,"You could let me do the buttons."],
+[29,"He looks for something with his tongue, in the left cheek, where he can't feel it."],
+[8,"There, I say. Further back."],
+[8,"What's that under, he says. Telling me."],
+[6,"Nothing."],
+[21,"He pushes the plate away. There are four strips lying on the left of it. I turn the plate round and he eats them."]]},
+
+{col:1,beats:[
+[9,"Tablets sorted for the week. Injection, in the belly."],
+[8,"That's medical. It isn't on the list."],
+[9,"Fresh sheet on the bed."],
+[6,"That's housekeeping. Another list."],
+[13,"The woman for the leg was here, half an hour. He walked to the letter box and back."],
+[7,"Hers, he says. Not ours."]]},
+
+{act:'Cutting up food',col:1,write:2,beats:[
+[16,"Potatoes, with the fork. No mash, he says. I'm not a child."],
+[31,"Meat, across the grain, small."],
+[20,"The beans have strings. Out with them."],
+[17,"Gravy over it, because dry things make him cough."],
+[21,"Water with the thickener. Stir until it hangs from the spoon."],
+[15,"Napkin in the collar. He takes it out and puts it in himself."]]},
+
+{act:'Emptying bowel or bladder',col:1,write:3,beats:[
+[13,"Basin. Let go, trousers, sit."],
+[31,"Nothing."],
+[8,"I turn on the tap."],
+[20,"Nothing."],
+[7,"Go out, he says."],
+[5,"You'll fall, I say."],
+[7,"Then turn round."],
+[34,"I turn round."],
+[11,"Good, he says."],
+[14,"Paper. Up."],
+[18,"Trousers, shirt in, belt, his hole."],
+[12,"Flush."]]},
+
+{col:1,beats:[
+[7,"Six minutes, I say. We could say six for that."],
+[8,"It was three."],
+[7,"Who's going to know?"],
+[14,"He holds the watch out to me so that I can read it."]]},
+
+{col:2,beats:[
+[8,"The light is on in the hall. He's sitting on the bed with his shirt open."],
+[8,"All six, he says. Nought point four."],
+[11,"It's quicker downwards, I say."],
+[10,"It's always quicker to undo, he says. We never had anyone on undoing."],
+[9,"I've been on my feet since six. My bus goes in nine minutes, and then there's one in an hour."],
+[5,"Ready, he says."]]},
+
+{act:'Emptying bowel or bladder',col:2,write:2,beats:[
+[11,"Basin. Trousers. Sit."],
+[25,"It comes at once."],
+[13,"Paper."],
+[12,"Up."],
+[24,"His knee gives. I have him. He has the basin. We stand like that."],
+[14,"Pyjama trousers, straight away, while he's standing."],
+[13,"Cord. A bow, or he won't get it open."],
+[8,"Flush."]]},
+
+{act:'Undressing',col:2,write:2,beats:[
+[17,"Shirt off. The good arm comes out first."],
+[19,"Round the back. The bad arm last, and the sleeve down over the fist."],
+[14,"Vest the same way, over the head."],
+[27,"The elastic has left a ring round each leg. On the left it's deeper. I press it with my thumb and the dent stays."],
+[25,"Pyjama jacket. My hand up through the cuff, his hand down."],
+[18,"Two of the buttons. He does the others."]]},
+
+{act:'Going to bed',col:2,beats:[
+[6,"I've got my coat on already."],
+[7,"Sit. Further up. Further."],
+[8,"Shoulder down, legs up, both at once."],
+[7,"Over."],
+[6,"Wait, he says."],
+[9,"Pillow under the arm. Pillow between the knees."],
+[7,"Heel free."],
+[8,"The other side of the blanket is caught. I pull it out from under him."],
+[6,"Wait."],
+[7,"Glass. Lamp. Bottle, where the right hand gets it."],
+[6,"Telephone."],
+[7,"Are you lying all right, I say."],
+[8,"I'm in the door when I say it."],
+[8,"The shoulder, he says."],
+[13,"Back. Under the shoulder blade, lift, pull the jacket flat."],
+[7,"Now?"]]},
+
+{col:2,into:'Going to bed',write:3,late:0,beats:[
+[6,"Two minutes, he says."],
+[9,"Forty-five, I say."],
+[13,"He has the watch on the blanket, under his hand."],
+[7,"What was that just now, he says."],
+[6,"I was putting you to bed."],
+[9,"You were at a hundred and thirty."],
+[9,"I say I wasn't."],
+[6,"You've got your coat on, he says."],
+[14,"Two minutes at a hundred and thirty. Two point six."],
+[9,"He waits for me to round it."],
+[9,"They'll take it off again, I say."],
+[12,"I would have, he says."]],total:[7,46]}
+];
+</script>
+<script>
+(function(){
+var ROWS=['Washing','Showering','Bathing','Cleaning teeth','Combing','Shaving','Emptying bowel or bladder',
+'Cutting up food','Eating','Getting up','Going to bed','Dressing','Undressing','Walking','Standing','Climbing stairs','Leaving, returning home'];
+var b=document.getElementById('b'),p=document.getElementById('p'),sum=document.getElementById('sum'),cells={},heads={};
+ROWS.forEach(function(r){var tr=document.createElement('tr'),th=document.createElement('th');th.textContent=r;tr.appendChild(th);heads[r]=th;
+ cells[r]=[];for(var i=0;i<4;i++){var td=document.createElement('td');tr.appendChild(td);cells[r].push(td)}b.appendChild(tr)});
+var cols=document.querySelectorAll('thead th');
+
+// lay the day out on one line of seconds
+var L=[],W=[],t=0;
+DAY.forEach(function(s){
+ s.beats.forEach(function(x){L.push({at:t,say:x[1],row:s.act||null,col:s.col});t+=x[0]});
+ if(s.write)W.push({at:t+(s.late||0),row:s.act||s.into,col:s.col,n:s.write});
+ if(s.total)W.push({at:t+s.total[0],n:s.total[1]});
+});
+
+var KEY='normal-time',spent=0,cur=-1,done=-1;
+try{spent=parseFloat(sessionStorage.getItem(KEY))||0;if(spent>=t)spent=0}catch(e){}
+function draw(){
+ var i=0;while(i+1<L.length&&L[i+1].at<=spent)i++;
+ if(i!==cur){cur=i;p.textContent=L[i].say;p.parentNode.scrollTop=0;
+  for(var r in heads)heads[r].className=r===L[i].row?'on':'';
+  for(var c=1;c<5;c++)cols[c].className=c-1===L[i].col?'on':'';
+  try{sessionStorage.setItem(KEY,L[i].at)}catch(e){}}
+ var k=0;while(k<W.length&&W[k].at<=spent)k++;
+ if(k!==done){for(var j=Math.max(done,0);j<k;j++)(W[j].row?cells[W[j].row][W[j].col]:sum).textContent=W[j].n;done=k}
+}
+var last=performance.now();
+function tick(){var n=performance.now(),d=(n-last)/1000;last=n;
+ if(!document.hidden&&d<2.5)spent+=d;
+ draw();
+ if(spent>t+30){clearInterval(iv);try{sessionStorage.removeItem(KEY)}catch(e){}}}
+document.addEventListener('visibilitychange',function(){last=performance.now();lock()});
+function lock(){try{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
+lock();draw();var iv=setInterval(tick,100);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compensation schedule</title>
+<style>
+:root{color-scheme:light dark;--p:#fff;--i:#111}
+@media(prefers-color-scheme:dark){:root{--p:#111;--i:#e6e6e6}}
+:root[data-theme=light]{--p:#fff;--i:#111}
+:root[data-theme=dark]{--p:#111;--i:#e6e6e6}
+body{margin:0;background:var(--p);color:var(--i);font:18px/1.5 "Times New Roman",Times,"Liberation Serif",serif}
+main{max-width:31em;margin:0 auto;padding:3em 20px 4em}
+h1{font-size:1em;margin:0 0 1.5em}
+p{margin:0;padding-left:3.4em;text-indent:-1.7em}
+p.c{padding-left:0;text-indent:0;margin-bottom:.4em}
+p.s{padding-left:5.1em}
+.gone{visibility:hidden}
+footer{margin-top:2.5em}
+button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:0;padding:.4em 1.2em;min-height:44px;min-width:6em;cursor:pointer}
+button:focus-visible{outline:2px solid;outline-offset:3px}
+footer div{margin-top:.8em}
+@media(max-width:480px){body{font-size:15px}main{padding:1.5em 14px}p{padding-left:2.4em;text-indent:-1.4em}p.s{padding-left:3.8em}h1{margin-bottom:1em}footer{margin-top:1.5em}}
+</style>
+<main>
+<h1>United States Code, title 5, § 8107. Compensation schedule</h1>
+<p class="c">(c) The compensation schedule is as follows:</p>
+<p>(1) <span data-w="312">Arm</span> lost, 312 weeks’ compensation.</p>
+<p>(2) <span data-w="288">Leg</span> lost, 288 weeks’ compensation.</p>
+<p>(3) <span data-w="244">Hand</span> lost, 244 weeks’ compensation.</p>
+<p>(4) <span data-w="205">Foot</span> lost, 205 weeks’ compensation.</p>
+<p>(5) <span data-w="160">Eye</span> lost, 160 weeks’ compensation.</p>
+<p>(6) <span data-w="75">Thumb</span> lost, 75 weeks’ compensation.</p>
+<p>(7) <span data-w="46">First finger</span> lost, 46 weeks’ compensation.</p>
+<p>(8) <span data-w="38">Great toe</span> lost, 38 weeks’ compensation.</p>
+<p>(9) <span data-w="30">Second finger</span> lost, 30 weeks’ compensation.</p>
+<p>(10) <span data-w="25">Third finger</span> lost, 25 weeks’ compensation.</p>
+<p>(11) <span data-w="16">Toe other than great toe</span> lost, 16 weeks’ compensation.</p>
+<p>(12) <span data-w="15">Fourth finger</span> lost, 15 weeks’ compensation.</p>
+<p>(13) Loss of hearing—</p>
+<p class="s">(A) complete loss of hearing of <span data-w="52">one ear</span>, 52 weeks’ compensation; or</p>
+<p class="s">(B) complete loss of hearing of <span data-w="200">both ears</span>, 200 weeks’ compensation.</p>
+<footer>
+<button type="button">Play</button>
+<div>Stopped pipes, each the length of the part. Stereo, 312 seconds. Set the volume low.</div>
+</footer>
+<audio src="sound.flac" preload="auto"></audio>
+</main>
+<script>
+var a=document.querySelector('audio'),b=document.querySelector('button'),s=[].slice.call(document.querySelectorAll('[data-w]'));
+function draw(){var t=a.ended?312:a.currentTime;s.forEach(function(e){e.className=t>=+e.dataset.w?'gone':''})}
+function tick(){draw();if(!a.paused)requestAnimationFrame(tick)}
+b.onclick=function(){if(a.paused)a.play();else a.pause()};
+a.onplay=function(){b.textContent='Pause';tick()};
+a.onpause=a.onended=function(){b.textContent='Play';draw()};
+a.ontimeupdate=draw;
+</script>
+</html>

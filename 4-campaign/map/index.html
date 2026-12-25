@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who says “only”?</title>
+<meta name="claude:search" content="A map of the literature on whether a libertarian can defend a land value tax, drawn as plots of land grouped by each author's answer. Below it are the five strongest objections with the best reply to each, evidence from real cities, a repaired version of the claim, and the gaps. Also: georgism, single tax, literature map, argument map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eef3ea);--soft:light-dark(#4c5d64,#a9bac0);--sea:light-dark(#bfe3ee,#143642);--line:light-dark(#a8551b,#d98a4e);--land:light-dark(#fffef8,#1a2f38);--mag:light-dark(#d6127e,#ff6bb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:auto;padding:36px 20px}
+h1{font-weight:800;font-size:46px;line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:30px;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{font-weight:800;font-size:19px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+.sea{background:var(--sea)}
+#map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:3px solid var(--line);background:var(--line);gap:3px}
+.plot{background:var(--land);padding:16px}.plot p{margin:0 0 10px;font-size:15px;line-height:1.4}.plot h3{margin-bottom:12px}
+.plot small{display:block;color:var(--soft);font-size:14px}
+.only{background:var(--mag);color:#fff}:root .only small{color:#fff}.only a{text-decoration-color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .only,:root:not([data-theme=light]) .only small{color:#2a0418}}:root[data-theme=dark] .only,:root[data-theme=dark] .only small{color:#2a0418}
+.claim{font-size:23px;line-height:1.4;font-weight:600;max-width:48ch}
+ol{list-style:none;margin:0;padding:0}ol li{display:grid;grid-template-columns:5fr 5fr 3fr;gap:8px 28px;padding:20px 0;border-top:2px solid var(--line)}
+li p{margin:0}.v{font-weight:600}.v.bad{color:var(--mag)}
+.lab{display:block;font-weight:600;color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid var(--line)}thead th{border:0;color:var(--soft);font-weight:600}
+@media(max-width:900px){#map{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{grid-column:span 1!important}.wide{grid-column:1/-1!important}ol li{grid-template-columns:1fr}}
+@media(max-width:600px){h1{font-size:36px}#map{grid-template-columns:1fr}table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+</style></head><body>
+<div class="sea"><div class="w"><h1>Plenty of people defend a tax on land. Only Henry George says “only”.</h1>
+<p>The claim on trial: <strong>a land value tax is the only tax a libertarian can defend without contradicting themselves.</strong> Each plot below is an answer, and the authors who give it live there.</p>
+<div id="map"></div></div></div>
+<div class="w"><h2>The five deadliest objections</h2><p>From four critics who worked separately. Deadliest first, each with the best reply they could find.</p><ol id="obj"></ol></div>
+<div class="sea"><div class="w"><h2>What still stands after the repairs</h2>
+<p class="claim">A libertarian who thinks landholders owe the people they exclude can consistently defend a charge on natural resources, if the money goes to those people, it is set below the full rent, and it doesn’t fall without warning on recent buyers.</p>
+<p>It lost “only”, and it now says its hidden premise out loud. That premise is the hinge of the whole map: <strong>does being first on a piece of land give you all of its value, or do you owe the people you shut out?</strong> If first use gives you everything, this tax is like any other. If it doesn’t, the rights objection falls, and what is left is a quarrel about measuring and side effects.</p></div></div>
+<div class="w"><h2>Where it was tried, it rarely replaced anything for long</h2>
+<table class="stack"><thead><tr><th>Place</th><th>Instead of other taxes, or on top?</th><th>What became of it</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div class="sea"><div class="w"><h2>Unsettled, and missing</h2>
+<p><strong>Who really pays.</strong> Two studies of the same Danish reform disagree. <a href="https://doi.org/10.1111/1475-5890.12163">Høj, Jørgensen and Schou (2018)</a> find that whoever owned the land on the day bears the whole change. <a href="https://www.maxwell.syr.edu/docs/default-source/research/cpr/property-tax-webinar-series/incidence-efficiency-of-land-value-taxation-2024-11-accessible.pdf">Nielsson, Wroblewski and Yding (2024)</a> report no effect on home prices, with the burden shared by tenants and later buyers.</p>
+<p><strong>Whether finding value is earning it.</strong> <a href="https://doi.org/10.1007/s11138-013-0218-8">Gochenour and Caplan (2013)</a> argue that the tax discourages the search for new uses of land. Nobody was found who measured how much.</p>
+<p><strong>Not found:</strong> a modern peer-reviewed defence of “only”; a modern libertarian answer for owners who bought at full price; a study across many places of whether land taxes lower other taxes or just add to the total.</p>
+<p><strong>How far to trust this.</strong> The research was done by AI agents in one session. No source was read from cover to cover: they worked from abstracts, passages and search extracts, because most sites were blocked. The plots marked “our reading” are inferences. Open the originals before you quote anything.</p></div></div>
+<script>
+{
+const plots=[
+['Yes, and only this',3,'only',[['Henry George, Progress and Poverty (1879)','https://www.econlib.org/book-chapters/chapter-book-vii-chapter-1/','Abolish every tax except the one on land values.']]],
+['Yes, but others too',9,'wide',[
+['Hillel Steiner (2022)','https://doi.org/10.1111/japp.12607','Also the estates of the dead, and genetic endowments.'],
+['Fred Foldvary (2012)','https://bleedingheartlibertarians.com/2012/04/the-geolibertarian-ethics-of-land-rent/','Rent belongs to all in equal shares. Elsewhere he adds charges for minerals and pollution.'],
+['Michael Huemer, “2 Taxes That Aren’t Theft”','https://fakenous.substack.com/p/2-taxes-that-arent-theft','Land, and pollution.'],
+['Tideman and Plassmann (2015)','https://doi.org/10.1111/ecaf.12116','They rank charges for harms first. Land taxes come out harmless or better, if well run.'],
+['Vallentyne, Steiner and Otsuka (2005)','https://doi.org/10.1111/j.1088-4963.2005.00030.x','Owning yourself and sharing nature is a coherent pair. This tax is one version of it (our reading).']]],
+['Yes, and silent on the rest',4,'',[
+['Herbert Spencer, Social Statics (1851)','https://doi.org/10.1111/ajes.12082_3','Equal freedom rules out property in land. He later withdrew the practical plan.'],
+['Paul Forrester (2026)','https://consensus.app/papers/details/w:13a1b63a-5103-4153-a03b-0d19b0662156/','Paying a landlord is on a par with forced labour.']]],
+['Fine in theory, unmeasurable in practice',4,'',[
+['F. A. Hayek, The Constitution of Liberty (1960)','https://doi.org/10.1111/j.1536-7150.2004.00296.x','The case “would be very strong” if land value could be separated from what owners add.'],
+['Richard Arnott (2005)','https://doi.org/10.1111/j.1467-9779.2005.00192.x','The neutral version is the one that is hard to assess and easy to abuse.']]],
+['A different levy instead',4,'',[
+['Eric Mack (2011)','https://www.cambridge.org/core/books/cambridge-companion-to-nozicks-anarchy-state-and-utopia/nozickian-arguments-for-the-morethanminimal-state/5A86AC8C562FCA34E16FD02FE6832287','People may be made to buy the protection they get.'],
+['Richard Epstein (1986)','https://chicagounbound.uchicago.edu/journal_articles/580','A flat tax, by Barbara Fried’s account of him.']]],
+['No',12,'wide',[
+['Murray Rothbard (1957)','https://mises.org/library/single-tax-economic-and-moral-implications','The first user owns it all. Every tax is theft, this one included.'],
+['Edward Feser (2005)','https://www.cambridge.org/core/journals/social-philosophy-and-policy/article/there-is-no-such-thing-as-an-unjust-initial-acquisition/5C744D6D5C525E711EC75F75BF7109D1','Taking unowned land can’t be unjust, so nobody is owed rent (our reading).'],
+['Robert Nozick, Anarchy, State, and Utopia (1974)','https://plato.stanford.edu/entries/nozick-political/','Hostile to George, but he barely says why first use should earn the whole value.']]]];
+const obj=[
+['The reason that lets it in lets others in','You may be charged for taking what nobody made, or for harming others without asking. That covers minerals, radio spectrum and pollution as well as land.','Pollution charges are damages, not taxes. But then the land charge is a debt, not a tax, and the claim defends nothing.','Fatal to “only”','bad'],
+['Whose libertarianism?','Rothbard’s first owner owes nobody anything, so for him this tax is the contradiction. Mack’s minimal state can charge for protection without breaking any rule it holds.','Say whose premises you mean. A libertarian can be wrong and still be consistent.','Fatal unless the premise is stated','bad'],
+['A debt to whom?','If holders owe the people they exclude, the treasury isn’t the creditor. Keeping the money is the taking libertarians complain about.','Pay it out in equal shares, with the state only collecting. Then it no longer funds the state.','Forces a rewording',''],
+['The wrong person pays','When the tax arrives, land prices fall. Someone who bought last month at full price loses their savings, and the seller keeps decades of rent.','Phase it in, or tax only future gains. Both give up a lot of revenue.','Forces a rewording',''],
+['The bill is a guess','Nobody ever sold the bare ground under a house. Guess too high, and you tax the house. In Phoenix, the estimate changed with the kind of sales used.','Set the rate well below the full rent, allow independent appeal, and let owners who can’t pay defer.','Survivable','']];
+const cases=[
+['Vancouver, 1910','https://doi.org/10.1111/ajes.12218','Instead: the city stopped taxing buildings','Buildings taxed again from 1918; the last preference ended in 1984'],
+['Hawaii, 1965','https://doi.org/10.1111/j.1536-7150.2010.00761.x','On top: rates rose on land and on buildings','Repealed in 1977'],
+['Pittsburgh, 1913','https://consensus.app/papers/details/w:fdc06b65-a377-4e37-a395-41fb011eafc9/','Partly instead: it let the city avoid raising other taxes','Ended in 2001, after a reassessment'],
+['Denmark, 1926','https://doi.org/10.1111/1475-5890.12163','One among many: 13% of municipal revenue','Still there'],
+['Canberra region, 2012','https://doi.org/10.1111/1475-4932.12754','Meant to replace stamp duty; whether it has is disputed','Ten years into a 20-year swap, the typical buyer’s duty rate had barely moved']];
+const e=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),A=(t,u)=>`<a href="${e(u)}">${e(t)}</a>`,$=i=>document.getElementById(i);
+$('map').innerHTML=plots.map(([h,n,c,s])=>`<section class="plot ${c}" style="grid-column:span ${n}"><h3>${e(h)}</h3><div${n>4?' style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:4px 24px"':''}>${s.map(([t,u,x])=>`<p>${A(t,u)}<small>${e(x)}</small></p>`).join('')}</div></section>`).join('');
+$('obj').innerHTML=obj.map(([h,x,r,v,c])=>`<li><div><h3>${e(h)}</h3><p>${e(x)}</p></div><p><span class="lab">Best reply</span>${e(r)}</p><p class="v ${c}"><span class="lab">Verdict</span>${e(v)}</p></li>`).join('');
+$('cases').innerHTML=cases.map(([p,u,x,y])=>`<tr><td>${A(p,u)}</td><td>${e(x)}</td><td>${e(y)}</td></tr>`).join('');
+}
+</script></body></html>

@@ -1,0 +1,13 @@
+const { chromium } = require('playwright'), path = require('path'), n = +process.argv[2], F = path.resolve(__dirname, '..');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1640, height: 1000 } }), bad = [];
+  p.on('pageerror', e => bad.push('error: ' + e.message)); await p.setContent('<canvas id=k width=1624 height=932></canvas>');
+  await p.addScriptTag({ path: F + '/film.js' }); const f = String(n).padStart(2, '0'); const src = require('fs').readFileSync(`${F}/shots/${f}.js`, 'utf8');
+  if (/Math\.random|Date\.|performance\.|fillText|strokeText|fetch\(|new Image/.test(src)) bad.push('uses something the brief rules out');
+  await p.addScriptTag({ path: `${F}/shots/${f}.js` });
+  bad.push(...await p.evaluate(n => { const o = [], s = FILM.shots[n]; if (!s) return ['shot not registered under ' + n];
+    [[0, FILM.GATE[n - 1]], [8, FILM.GATE[n]]].forEach(([t, g]) => { const d = s.dot(t); if (Math.hypot(d.x - g[0], d.y - g[1]) > 1 || Math.abs((d.r || 24) - 24) > .5 || d.hidden || Math.abs((d.sx || 1) - 1) > .02 || Math.abs((d.sy || 1) - 1) > .02) o.push(`dot at t=${t} is ${JSON.stringify(d)}, gate is ${g}`); });
+    let jump = 0; for (let t = 0; t < 8; t += 1 / 60) { const a = s.dot(t), q = s.dot(t + 1 / 60); if (!a.hidden && !q.hidden) jump = Math.max(jump, Math.hypot(a.x - q.x, a.y - q.y)); } if (jump > 90) o.push('the dot jumps ' + Math.round(jump) + ' px in one frame');
+    (s.notes || []).forEach(m => { if (![0, 2, 4, 5, 7, 9, 11].includes(m[2] % 12)) o.push('note outside D dorian: ' + m[2]); if (m[0] < 0 || m[0] >= 8) o.push('note outside the shot'); });
+    const k = document.getElementById('k').getContext('2d'), t0 = performance.now(); for (let i = 0; i < 40; i++) { k.save(); FILM.frame(k, (n - 1) * 8 + i / 5); k.restore(); k.getImageData(0, 0, 1, 1); } const ms = (performance.now() - t0) / 40; if (ms > 25) o.push('slow: ' + ms.toFixed(1) + ' ms a frame here');
+    k.fillStyle = '#888'; k.fillRect(0, 0, 1624, 932); [0, 1, 2.2, 3.4, 4.6, 5.8, 7, 7.98].forEach((t, i) => { k.save(); k.translate((i % 3) * 542, Math.floor(i / 3) * 312); k.scale(.335, .335); FILM.frame(k, (n - 1) * 8 + t); k.restore(); }); return o; }, n));
+  await p.locator('#k').screenshot({ path: `${F}/looks/${f}.png` }); console.log(bad.length ? 'FIX:\n' + bad.join('\n') : 'ok', `\nsheet: looks/${f}.png (t = 0, 1, 2.2, 3.4, 4.6, 5.8, 7, 8)`); await b.close(); })();

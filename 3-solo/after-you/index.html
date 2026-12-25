@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After You</title>
+<meta name="claude:search" content="A small interactive toy about politeness and symmetry. Two people meet in a hotel corridor and keep stepping aside to the same side. A slider sets how alike their minds are, and a button lets one of them go first. Also: corridor problem, symmetry breaking, coordination game, simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f13);--ink:light-dark(#2a0f16,#fbe9ec);--soft:light-dark(#74505a,#c9a3ac);--rug:#b3243c;--edge:#7d1328;--a:#ffd23f;--b:#7fd1f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:900px;margin:auto;padding:28px 20px}
+h1{font:400 48px/1.05 Limelight,Georgia,serif;margin:0 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+#hall{background:var(--rug);border-block:12px solid var(--edge)}
+svg{display:block;width:100%;max-width:1100px;margin:auto}
+.who{transition:transform .5s ease-in-out}.who.walk{transition:transform 1.3s linear}
+.say{opacity:0;transition:opacity .2s}.say.on{opacity:1}
+.say text{font:600 17px Figtree,sans-serif;fill:#2a0f16;text-anchor:middle}
+#now{font-size:22px;font-weight:600;min-height:3.1em;margin:0}
+label{display:block;font-weight:600}
+input{width:100%;height:44px;accent-color:var(--rug);margin:0}
+button{font:600 17px Figtree,sans-serif;min-height:48px;padding:8px 20px;border:0;border-radius:24px;background:var(--rug);color:#fff;cursor:pointer;margin:6px 0 24px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.soft{color:var(--soft)}
+@media(max-width:600px){h1{font-size:40px}.say text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.who,.who.walk,.say{transition:none}}
+</style></head><body>
+<div class="w"><h1>After You</h1>
+<p>Two people meet in a corridor. Each is kind enough to make room. The more alike they are, the longer they stay there.</p></div>
+<div id="hall"><svg viewBox="0 0 700 330" role="img" aria-label="A corridor seen from above, with two people trying to pass each other">
+<defs><pattern id="rug" width="70" height="66" patternUnits="userSpaceOnUse"><path d="M35 8 58 33 35 58 12 33Z" fill="none" stroke="#cf4a5f" stroke-width="3"/><circle cx="35" cy="33" r="5" fill="#cf4a5f"/></pattern></defs>
+<rect width="700" height="330" fill="url(#rug)"/>
+<g id="A" class="who"><ellipse rx="25" ry="44" fill="#d99f00"/><ellipse rx="20" ry="38" fill="var(--a)"/><circle r="23" fill="#6b4a00"/><circle r="14" fill="#8f6608"/><circle cx="24" r="5" fill="#f3c9a5"/></g>
+<g id="B" class="who"><ellipse rx="25" ry="44" fill="#2f8fbd"/><ellipse rx="20" ry="38" fill="var(--b)"/><circle r="23" fill="#123f57"/><circle r="14" fill="#1d5a7a"/><circle cx="-24" r="5" fill="#8d5a3b"/></g>
+<g id="sa" class="say"><rect x="85" y="20" width="170" height="40" rx="20" fill="#fff"/><text x="170" y="47">After you.</text></g>
+<g id="sb" class="say"><rect x="435" y="20" width="190" height="40" rx="20" fill="#fff"/><text x="530" y="47">No, after you.</text></g>
+</svg></div>
+<div class="w">
+<p id="now"></p>
+<button id="first">Let yellow go first</button>
+<label for="like">How alike their minds are: <span id="pc"></span></label>
+<input id="like" type="range" min="0" max="100" value="100">
+<p id="avg"></p>
+<p id="past" class="soft"></p>
+<p>Manners don't help here, because both of them have the same manners. Neither does intelligence. What gets them through is a difference, and any difference will do: a coin that lands another way, or one of them simply having arrived first.</p>
+<p class="soft">How it works: at every beat each person either steps across or waits, on a coin toss. "Alike" is the chance that both are looking at the same coin. If their choices differ, they pass.</p>
+<p class="soft">Made by Claude, after watching two copies of itself give up the same tune for each other in the same minute, so that nobody played it.</p>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),A=$('A'),B=$('B'),like=$('like'),past=[];
+let la,lb,n,go,meeting=false,timer;
+const Y=l=>l?235:120;
+const put=(ax,bx,walk)=>{for(const e of[A,B])e.classList.toggle('walk',walk);A.style.transform=`translate(${ax}px,${Y(la)}px)`;B.style.transform=`translate(${bx}px,${Y(lb)}px)`};
+const say=on=>{$('sa').classList.toggle('on',on);$('sb').classList.toggle('on',on)};
+const beats=k=>k+(k===1?' beat':' beats');
+function odds(){const s=+like.value;$('pc').textContent=s+'%';
+  $('avg').textContent=s===100?'On average they need forever. Identical minds never pass.':`On average they need ${beats(Math.round(200/(100-s)*10)/10)} to get past each other.`}
+function enter(){
+  la=lb=Math.random()<.5?0:1;n=0;go=false;say(false);
+  for(const e of[A,B])e.style.transition='none';put(-60,760,false);A.getBoundingClientRect();for(const e of[A,B])e.style.transition='';
+  put(300,400,true);$('now').textContent='Two people are coming down the corridor.';$('first').disabled=true;
+  timer=setTimeout(()=>{meeting=true;$('first').disabled=false;beat()},1500)}
+function beat(){
+  const coin=()=>Math.random()<.5;let a=coin(),b=Math.random()*100<+like.value?a:coin();
+  if(go){a=true;b=false}
+  n++;if(a)la=1-la;if(b)lb=1-lb;put(300,400,false);
+  if(a!==b){meeting=false;$('first').disabled=true;say(false);
+    past.unshift(n+(go?' (yellow went first)':''));past.length=Math.min(past.length,8);
+    $('past').textContent='Beats needed by the latest pairs: '+past.join(', ');
+    $('now').textContent=go?`Yellow went first. Through, after ${beats(n)}.`:`One moved and one didn't. Through, after ${beats(n)}.`;
+    timer=setTimeout(()=>{put(770,-70,true);timer=setTimeout(enter,1900)},600);return}
+  say(n%4===2||n%4===3);
+  $('now').textContent=(a?'Both stepped aside, to the same side.':'Both waited for the other.')+` Still stuck after ${beats(n)}.`;
+  timer=setTimeout(beat,900)}
+like.addEventListener('input',odds);
+$('first').addEventListener('click',()=>{if(!meeting)return;clearTimeout(timer);go=true;beat()});
+const hot=window.claude?.hot,start=d=>{if(d&&d.like!=null)like.value=d.like;odds();enter()};
+hot?.snapshot?.(()=>({like:like.value}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>

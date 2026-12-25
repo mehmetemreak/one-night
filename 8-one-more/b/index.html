@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>36/457</title>
+<style>
+:root{--g:#f4f3ef;--k:#111}
+@media(prefers-color-scheme:dark){:root{--g:#111;--k:#e6e4de}}
+html{background:var(--g);color:var(--k);-webkit-text-size-adjust:100%}
+body{margin:0;padding:22vh 24px;font:21px/1.42 "Times New Roman",Times,"Liberation Serif",serif;font-variant-numeric:lining-nums tabular-nums;font-kerning:none}
+main{max-width:46ch;max-width:min(46ch,round(down,100%,1ch));margin:auto;text-align:center}
+.f{display:block;width:fit-content;max-width:100%;margin:auto}
+.f b{display:block;font-weight:400;padding:0 .3em .12em}
+.f i{display:block;font-style:normal;border-top:1.5px solid;padding-top:.2em;text-align:left;overflow-wrap:anywhere;word-break:break-all}
+.s i,.s b{padding-left:.3em;padding-right:.3em}
+.o{margin:1.1em 0}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const main=document.querySelector('main');
+const put=(tag,cls,text,to)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;to.append(e);return e};
+const fraction=(n,d)=>{const s=String(d),f=put('div',s.length<12?'f s':'f','',main);put('b','',n,f);put('i','',s,f)};
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+let n=36n,d=457n,sign='=';
+fraction(n,d);
+while(n){
+  const q=(d+n-1n)/n;          // the largest single share that fits
+  put('div','o',sign,main);fraction(1,q);sign='+';
+  n=n*q-d;d*=q;                // what is left
+  const g=gcd(n,d);n/=g;d/=g;
+}
+</script>
+</body>
+</html>

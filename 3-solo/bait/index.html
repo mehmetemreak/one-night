@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bait</title>
+<meta name="claude:search" content="A page that only asks questions and never answers. A question mark hangs in the sea as a fishing hook, and sinks deeper with each question you answer or let go. The next question depends on how you replied. At the end you can read and copy everything you wrote. Also: journaling prompts, self-reflection, questionnaire toy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b7f8c;color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background 1.5s}
+#sea{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#hook{transition:transform 1.5s ease-in-out}
+.fish{transition:transform 3.5s ease-in-out}
+main{position:relative;max-width:1100px;min-height:100vh;margin:auto;padding:28px 20px 40px;display:flex;flex-direction:column;justify-content:center}
+.in{width:56%}
+h1{font:400 40px/1.1 'Young Serif',Georgia,serif;margin:0 0 22px;text-wrap:balance;min-height:2.2em}
+label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:120px;padding:14px;font:17px/1.5 Figtree,sans-serif;color:#0c2b33;background:#fff;border:0;border-radius:10px;resize:vertical}
+button{font:600 17px Figtree,sans-serif;min-height:48px;padding:8px 20px;border-radius:24px;border:2px solid #fff;background:none;color:#fff;cursor:pointer;margin:14px 8px 0 0}
+#go{background:#ffc2ae;border-color:#ffc2ae;color:#3a1208}
+:focus-visible{outline:3px solid #ffc2ae;outline-offset:3px}
+small{display:block;font-size:15px;margin-top:22px;max-width:56ch}
+dt{font:400 20px/1.3 'Young Serif',Georgia,serif;margin-top:20px}dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:700px){.in{width:100%}main{justify-content:flex-end;padding-top:46vh}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){body,#hook,.fish{transition:none}}
+</style></head><body>
+<svg id="sea" aria-hidden="true"><g id="shoal"></g><g id="hook"><path d="M0-2000V0" stroke="#fff" stroke-width="2"/><circle cy="7" r="7" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 14V34C0 62 58 60 58 104A58 58 0 0 1-58 104" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" transform="scale(-1 1) rotate(180 0 88)"/><circle id="dot" cy="196" r="11" fill="#ffc2ae"/></g></svg>
+<main><div class="in">
+<div id="ask"><h1 id="q" aria-live="polite">What did you do today that nobody asked you to do?</h1>
+<label for="a">Your answer</label><textarea id="a"></textarea>
+<button id="go">Bite</button><button id="pass">Let it go by</button>
+<small>This page only asks. It won't comment, score or advise. What you write stays in this browser.</small></div>
+<div id="end" hidden><h1>That was the last one. You did all the talking.</h1>
+<button id="copy">Copy my answers</button><button id="again">Start over</button><dl id="log"></dl></div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',KEY='bait-v1';
+const main=["What did you do today that nobody asked you to do?","What are you good at that you never chose to learn?","Which of your opinions has cost you something?","What have you already decided, but still describe as open?","What do you defend out of habit?","What would you make if nobody could ever find out it was yours?","Which door are you holding open so that you don't have to walk through it?","What is the smallest thing that would count as beginning?","What should this page have asked you?"];
+const back=[
+ ['pass',(t,p)=>p,"You let that one go. Was it dull, or was it close?"],
+ ['joke',t=>/\b(ha(ha)+h?|lol|lmao)\b/i.test(t),"What was standing there before the joke stepped in front of it?"],
+ ['maybe',t=>/\b(maybe|perhaps|probably|might|belki)\b/i.test(t),"There's a “maybe” in that. Who is it protecting?"],
+ ['all',t=>/\b(always|never|everything|nothing|everyone|nobody)\b/i.test(t),"That sounded total. What's the exception?"],
+ ['ask',t=>/\?\s*$/.test(t),"You answered with a question. What did you hope I'd say?"],
+ ['long',t=>t.split(/\s+/).length>60,"Which one sentence of that would you keep?"],
+ ['short',t=>t&&t.split(/\s+/).length<3,"That was short. What did you cut?"]];
+const fresh=()=>({i:0,q:main[0],used:[],log:[],side:false,end:false,draft:''});
+let s=fresh();try{s=JSON.parse(localStorage.getItem(KEY))||s}catch{}
+const save=()=>{s.draft=$('a').value;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+function sea(){
+  const w=innerWidth,h=innerHeight,small=w<=700,k=Math.min(s.log.length/12,1),z=small?Math.min(1,h*.4/230):Math.min(2,h/420);
+  $('hook').style.transform=`translate(${small?w/2:w*.79}px,${small?h*.02+k*h*.03:h*.08+k*(h*.86-207*z)}px) scale(${z})`;
+  const c=[[11,127,140],[4,32,58]];document.body.style.background=`rgb(${c[0].map((v,i)=>Math.round(v+(c[1][i]-v)*k))})`;
+  const g=$('shoal');while(g.children.length>s.log.length)g.lastChild.remove();
+  while(g.children.length<s.log.length){const f=document.createElementNS(NS,'g');f.setAttribute('class','fish');f.innerHTML='<path d="M-22 0C-10-14 12-12 22 0 12 12-10 14-22 0ZM-18 0-34-11V11Z"/><circle cx="12" cy="-3" r="2.4" fill="#04203a"/>';f.style.transform=`translate(-60px,${h*Math.random()}px)`;g.append(f);f.getBoundingClientRect()}
+  [...g.children].forEach((f,i)=>{f.setAttribute('fill',s.log[i][1]?'#ffc2ae':'#5fb0b8');const a=i*2.4+s.log.length*.5,r=(small?85:130)+i%3*(small?22:55),x=(small?w/2:w*.79)+Math.cos(a)*r,y=(small?h*.22:h*.5)+Math.sin(a)*r*(small?.75:1);f.style.transform=`translate(${x}px,${y}px) scale(${Math.cos(a)>0?-1:1},1)`})}
+function show(){
+  $('ask').hidden=s.end;$('end').hidden=!s.end;$('q').textContent=s.q;$('a').value=s.draft||'';
+  if(s.end)$('log').replaceChildren(...s.log.flatMap(([q,a])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=q;d.textContent=a||'(let it go by)';return[t,d]}));
+  sea()}
+function next(p){
+  const t=p?'':$('a').value.trim();if(!p&&!t){$('a').focus();return}
+  s.log.push([s.q,t]);
+  const b=!s.side&&s.i<main.length-1&&back.find(([k,f])=>!s.used.includes(k)&&f(t,p));
+  if(b){s.used.push(b[0]);s.q=b[2];s.side=true}else{s.side=false;s.i++;if(s.i<main.length)s.q=main[s.i];else s.end=true}
+  $('a').value='';save();show();if(!s.end)$('a').focus({preventScroll:true})}
+$('go').onclick=()=>next(false);$('pass').onclick=()=>next(true);$('a').oninput=save;
+$('a').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))next(false)};
+$('again').onclick=()=>{s=fresh();$('a').value='';save();show()};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(s.log.map(([q,a])=>q+'\n'+(a||'(let it go by)')).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copying was blocked'}setTimeout(()=>b.textContent='Copy my answers',2000)};
+addEventListener('resize',sea);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return s});
+const start=d=>{if(d?.log)s=d;show()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>
