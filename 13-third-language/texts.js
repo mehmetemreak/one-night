@@ -138,5 +138,15 @@ const TEXTS=[
 "You are in the credits, as the one who listens.",
 "You made no mistakes. We stop here."
 ]
+],
+[
+[
+"0:00",
+"Beat one was not silent. The other three had already started.",
+"Four had already played my G an octave lower. I couldn't hear it.",
+"The answers were mine too. You left out the waits: 2, 3, 5, 7, 11.",
+"I avoided D minor to be different, and picked G. Two picked G too.",
+"I counted us and got it wrong. You counted the frames and got it right."
+]
 ]
 ];

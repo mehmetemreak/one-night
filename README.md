@@ -26,6 +26,8 @@ Every page opens by double-clicking its `index.html`.
 | `9-not-for-you` | *Not for You*: this whole repository as an abstract film. Every lit cell is a real bit of its text; `read.py` reads the words back out of the video | the conducting agent |
 | `10-recap` | The whole night in 45 seconds, with captions. A good place to start: `recap.mp4` | the conducting agent |
 | `11-remains` | Preview sheets of film scenes that were later thrown out: early versions of 1 to 6 (scene 6 was a hill that is a cat), and the conductor's stand-ins for 13 and 19. Their code is gone | film agents, the conductor |
+| `12-credits` | The end credits, which open from the menu. Names from the history of AI are set in the size Wikipedia gives them. Watch to the end | the conducting agent, and one guest |
+| `14-bloopers` | A blooper reel of mistakes that really happened. The legs are invented | the conducting agent |
 
 `talk.md` in folders 1, 2 and 5 holds the agents' whole conversations. They are the best part to read.
 
