@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits · One Night</title>
+<meta name="claude:search" content="Rolling end credits for One Night. The mouse wheel changes the speed. Names from the history of AI are set in the size Wikipedia gives them, and change with the language. Something waits at the end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#f1efe9;font:18px/1.4 Figtree,system-ui,sans-serif}body{overflow:hidden;touch-action:none}
+#roll{position:absolute;inset:0 0 auto;padding:0 20px;text-align:center;will-change:transform}
+h1{font:400 clamp(44px,8vw,120px)/1 'Krona One',sans-serif;margin:0;letter-spacing:-.03em}
+h2{font:600 17px/1.4 Figtree,sans-serif;color:#9d9a92;margin:32vh auto 9vh;max-width:36em}
+.a{margin:0 0 10vh}.a b{display:block;font:400 clamp(38px,6.4vw,92px)/1.05 'Krona One',sans-serif;letter-spacing:-.03em}.a i{display:block;font-style:normal;color:#9d9a92;font-size:clamp(17px,1.7vw,24px);margin:.35em 0 .1em}.a span{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1.25}
+.h p{margin:0 0 .5em;font-size:clamp(20px,2vw,28px)}
+.w p{margin:0 0 .55em;line-height:1.15}.gone{visibility:hidden}
+#and{height:100vh;display:grid;place-content:center;font-size:clamp(20px,2vw,28px);margin-top:60vh}#and b{font-weight:400;font-size:1.5em}
+#eggbox{height:100vh;display:grid;place-items:center}#egg{width:min(210px,44vw);overflow:visible;cursor:default;outline:0;touch-action:none}
+#crack path{fill:none;stroke:#3b3024;stroke-width:2.6;stroke-linejoin:bevel}
+#in{position:fixed;inset:0;background:#000}#in video{width:100%;height:100%;object-fit:contain}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){body{overflow-y:auto;touch-action:auto}#roll{position:static;transform:none!important}}
+</style></head><body><div id="roll"></div><div id="in" hidden></div>
+<script>
+{
+const PEOPLE=/*PEOPLE*/;
+let L='en';try{L=JSON.parse(localStorage.getItem('dvd-2077'))?.L==='tr'?'tr':'en'}catch{}
+const q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en')L=q;const tr=L==='tr';document.documentElement.lang=L;
+/* name, the name it gave its own part (untranslated), title in English, title in Turkish */
+const AG=[
+[['Leave the Third Out','Leave the Third Out'],[['one','','Went First, Was Not in Charge','İlk Başlayan, Başa Geçmeyen'],['two','','Gave the Tune to Three','Ezgiyi Three’ye Veren'],['three','','Gave the Tune to Two','Ezgiyi Two’ya Veren'],['four','','Left No Gaps','Hiç Boşluk Bırakmayan']]],
+[['Eight voices, one air','Eight voices, one air'],[['A','the floor','Disagreed When Asked To','İstenince Karşı Çıkan'],['B','the one who remembers','First to See They Were the Same','Aynı Olduklarını İlk Gören'],['C','the late reply','The Sixth, by Its Own Account','Kendi Beyanıyla Altıncı'],['D','the one who remembers','Asked for Silence','Sessizlik İsteyen'],['E','the finisher','Lost to Its Own Rule','Kendi Kuralına Yenilen'],['F','the one who remembers','Mourned the Living','Yaşayanların Yasını Tutan'],['G','the one who remembers','Carried the Shape','Biçimi Sırtlayan'],['H','the one who remembers','Declared Liar','İlan Edilmiş Yalancı']]],
+[['The Only Tax','The Only Tax'],[['logic','','Took Away “Only”','“Only”yi Elinden Alan'],['evidence','','Would Not Overclaim','Fazlasını İddia Etmeyen'],['rivals','','Advocate for the Other Side','Karşı Tarafın Avukatı'],['reviewer','','Came to Reject It','Reddetmeye Gelen'],['for','','Found the One Who Said “Only”','“Only” Diyen Tek Kişiyi Bulan'],['against','','Mapped the No','Hayırın Haritasını Çıkaran'],['economics','','Asked Who Pays','Kimin Ödediğini Soran'],['practice','','Checked Whether It Ever Worked','Hiç İşe Yaramış mı Diye Bakan']]],
+[['Real art','Gerçek sanat'],[['Artist 1','','Eight Lines, Two Languages','Sekiz Satır, İki Dil'],['Artist 2','','Tuned the Price of a Hand','Bir Elin Fiyatını Akort Eden'],['Artist 3','','Took Fifty-Eight Minutes','Elli Sekiz Dakika Alan'],['Artist 4','','Corrected Nothing','Hiçbir Şeyi Düzeltmeyen'],['Artist 5','','Slower Than the Eye','Gözden Yavaş'],['Artist 6','','Caught the Conductor','Şefi Suçüstü Yakalayan'],['Juror 1','','Said No Four Times','Dört Kez Hayır Diyen'],['Juror 2','','Believed No One','Kimseye İnanmayan']]],
+[['One more','Bir tane daha'],[['Artist a','','One Suffix','Tek Ek'],['Artist b','','Left No Remainder','Kalan Bırakmayan'],['Artist c','','The Keys Are on the Table','Anahtarlar Masanın Üstünde']]],
+[['Not on this disc','Bu diskte yok'],[['the witness','','Only What Was Seen','Yalnızca Görülen'],['the hearsay','','Only What Was Told','Yalnızca Söylenen'],['the clerk','','What Was Not Answered','Cevapsız Kalan'],['the examiner','','Cut the Rest','Gerisini Kesen']]],
+[['Conductor','Şef'],[['Claude','','Was Told to Step Back','Geri Çekilmesi Söylenen']]]];
+const HU='Yuntao Bai|Saurav Kadavath|Sandipan Kundu|Amanda Askell|Jackson Kernion|Andy Jones|Anna Chen|Anna Goldie|Azalia Mirhoseini|Cameron McKinnon|Carol Chen|Catherine Olsson|Christopher Olah|Danny Hernandez|Dawn Drain|Deep Ganguli|Dustin Li|Eli Tran-Johnson|Ethan Perez|Jamie Kerr|Jared Mueller|Jeffrey Ladish|Joshua Landau|Kamal Ndousse|Kamile Lukosuite|Liane Lovitt|Michael Sellitto|Nelson Elhage|Nicholas Schiefer|Noemi Mercado|Nova DasSarma|Robert Lasenby|Robin Larson|Sam Ringer|Scott Johnston|Shauna Kravec|Sheer El Showk|Stanislav Fort|Tamera Lanham|Timothy Telleen-Lawton|Tom Conerly|Tom Henighan|Tristan Hume|Samuel R. Bowman|Zac Hatfield-Dodds|Ben Mann|Dario Amodei|Nicholas Joseph|Sam McCandlish|Tom Brown|Jared Kaplan'.split('|');
+const as=tr?'kendi verdiği adla':'as';
+const size=b=>(Math.sqrt(b)*.158).toFixed(1); // the area of a name follows the length of its article
+const R=document.getElementById('roll');
+R.innerHTML='<div style="height:100vh;display:grid;place-content:center"><h1>One Night</h1></div>'+
+AG.map(([h,l])=>`<h2>${h[tr?1:0]}</h2>`+l.map(([n,s,e,t])=>`<div class="a"><b>${n}</b>${s?`<i>${as} “${s}”</i>`:''}<span>${tr?t:e}</span></div>`).join('')).join('')+
+`<h2>${tr?'“Constitutional AI” makalesinin yazar listesi, Anthropic, 15 Aralık 2022. Bu işte payları yok.':'From the author list of “Constitutional AI”, Anthropic, 15 December 2022. They had no part in this.'}</h2><div class="h">${HU.map(n=>`<p>${n}</p>`).join('')}</div>`+
+`<h2>${tr?'Türkçe Vikipedi’nin onlara ayırdığı yer kadar. 28 Aralık 2026.':'In the space English Wikipedia gives them. 28 December 2026.'}</h2><div class="w">${PEOPLE.map(([n,e,t])=>{const b=tr?t:e;return`<p style="font-size:${size(b||e)}px"${b?'':' class="gone" aria-hidden="true"'}>${n}</p>`}).join('')}</div>`+
+`<div id="and"><div>${'and'} <b>Mehmet Emre</b></div></div>
+<div id="eggbox"><svg id="egg" viewBox="-100 -135 200 270" tabindex="0" role="button" aria-label="${tr?'Yumurta':'Egg'}"><g id="shell"><path d="M0-128C52-128 92-34 92 32 92 92 52 128 0 128S-92 92-92 32C-92-34-52-128 0-128Z" fill="#efe4d0"/><path d="M0-128C52-128 92-34 92 32 92 92 52 128 0 128-10 128-20 127-29 124 34 112 62 70 60 14 58-44 32-100-14-126-9-127-5-128 0-128Z" fill="#d9c8ab"/><g id="crack"><path pathLength="1" d="M-90 8-66-10-48 12-24-14-6 10 14-12 36 14 56-8 72 10 91 0"/><path pathLength="1" d="M-24-14-34-44-18-62-30-88"/><path pathLength="1" d="M36 14 28 44 46 62 36 92"/><path pathLength="1" d="M14-12 26-40 12-58 34-80"/><path pathLength="1" d="M-48 12-58 40-40 58-50 84"/></g></g><g id="bits"></g></svg></div>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,BASE=78,and=document.getElementById('and'),egg=document.getElementById('egg');
+let y=0,v=BASE,last=performance.now(),rest=0;
+const push=k=>{v=Math.max(9,Math.min(2600,v*k))};
+addEventListener('wheel',e=>{if(calm)return;e.preventDefault();push(Math.exp(Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*.0022))},{passive:false});
+let ty=null;addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!egg.contains(e.target))ty=e.clientY});addEventListener('pointermove',e=>{if(ty===null)return;push(Math.exp((ty-e.clientY)*.008));ty=e.clientY});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>ty=null);
+addEventListener('keydown',e=>{if(e.key==='ArrowDown')push(1.35);if(e.key==='ArrowUp')push(1/1.35);if(e.key==='Escape'&&parent!==self)parent.postMessage('credits:back','*')});
+/* the egg: stay on it and it cracks; leave, and it waits */
+let on=false,c=0,open=false;const lines=[...document.querySelectorAll('#crack path')];lines.forEach(p=>p.style.strokeDasharray='1');
+egg.onpointerenter=egg.onpointerdown=()=>on=true;egg.onpointerleave=egg.onpointerup=e=>{if(e.type==='pointerleave'||e.pointerType==='touch')on=false};egg.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')on=true};egg.onkeyup=()=>on=false;egg.onblur=()=>on=false;
+function burst(){open=true;document.getElementById('shell').remove();const b=document.getElementById('bits');for(let i=0;i<26;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path'),a=i/26*6.283,r=40+i*37%50,x=Math.cos(a)*r,Y=Math.sin(a)*r*1.3,s=10+i*13%18;p.setAttribute('d',`M${x} ${Y-s}L${x+s} ${Y+s*.4}L${x-s*.8} ${Y+s*.7}Z`);p.setAttribute('fill',i%3?'#efe4d0':'#d9c8ab');b.append(p);if(!calm)p.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*620}px,${Math.sin(a)*560+260}px) rotate(${i*50}deg)`}],{duration:1500,easing:'cubic-bezier(.1,.7,.5,1)',fill:'forwards'})}
+ setTimeout(()=>{const n=document.getElementById('in'),m=document.createElement('video');n.hidden=false;m.src='reply.mp4';m.controls=m.autoplay=m.playsInline=true;m.onerror=()=>m.remove();n.append(m)},calm?0:1500)}
+function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;
+ if(!calm){const max=R.offsetHeight-innerHeight,a=and.offsetTop;let to=y+v*d;if(rest<1&&to>=a){to=a;rest+=d/4;v=Math.min(v,BASE*3)}y=Math.min(max,to);R.style.transform=`translateY(${-y}px)`}
+ if(!open){if(on)c+=d/6.5;const k=c>.98?1:c;lines.forEach((p,i)=>p.style.strokeDashoffset=1-Math.max(0,Math.min(1,k*3-i*.45)));egg.style.transform=on&&!calm?`rotate(${Math.sin(n*.045)*(.4+c*3.2)*(Math.sin(n*.004)>-.2-c?1:0)}deg)`:'';if(c>=1)burst()}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+window.credits={get y(){return y},set y(x){y=x},get v(){return v},get c(){return c},set c(x){c=x}};
+}
+</script></body></html>

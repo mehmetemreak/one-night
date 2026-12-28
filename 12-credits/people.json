@@ -1,0 +1,335 @@
+{
+"read": "2026-12-28",
+"people": [
+{
+"name": "Ada Lovelace",
+"page": "Ada Lovelace",
+"en": 98599,
+"tr": 32146
+},
+{
+"name": "Alan Turing",
+"page": "Alan Turing",
+"en": 176319,
+"tr": 218440
+},
+{
+"name": "Claude Shannon",
+"page": "Claude Shannon",
+"en": 91992,
+"tr": 9533
+},
+{
+"name": "Norbert Wiener",
+"page": "Norbert Wiener",
+"en": 60969,
+"tr": 3386
+},
+{
+"name": "Warren Sturgis McCulloch",
+"page": "Warren Sturgis McCulloch",
+"en": 25543,
+"tr": null
+},
+{
+"name": "Walter Pitts",
+"page": "Walter Pitts",
+"en": 18283,
+"tr": null
+},
+{
+"name": "Cahit Arf",
+"page": "Cahit Arf",
+"en": 11017,
+"tr": 15243
+},
+{
+"name": "John McCarthy",
+"page": "John McCarthy (computer scientist)",
+"en": 38825,
+"tr": 8787
+},
+{
+"name": "Marvin Minsky",
+"page": "Marvin Minsky",
+"en": 43061,
+"tr": 5695
+},
+{
+"name": "Allen Newell",
+"page": "Allen Newell",
+"en": 17697,
+"tr": 3351
+},
+{
+"name": "Herbert A. Simon",
+"page": "Herbert A. Simon",
+"en": 61058,
+"tr": 5343
+},
+{
+"name": "Arthur Samuel",
+"page": "Arthur Samuel (computer scientist)",
+"en": 12543,
+"tr": null
+},
+{
+"name": "Oliver Selfridge",
+"page": "Oliver Selfridge",
+"en": 8343,
+"tr": null
+},
+{
+"name": "Ray Solomonoff",
+"page": "Ray Solomonoff",
+"en": 25130,
+"tr": null
+},
+{
+"name": "Frank Rosenblatt",
+"page": "Frank Rosenblatt",
+"en": 20903,
+"tr": null
+},
+{
+"name": "I. J. Good",
+"page": "I. J. Good",
+"en": 26314,
+"tr": null
+},
+{
+"name": "Donald Michie",
+"page": "Donald Michie",
+"en": 13444,
+"tr": null
+},
+{
+"name": "Joseph Weizenbaum",
+"page": "Joseph Weizenbaum",
+"en": 16748,
+"tr": null
+},
+{
+"name": "Seymour Papert",
+"page": "Seymour Papert",
+"en": 23758,
+"tr": null
+},
+{
+"name": "Hubert Dreyfus",
+"page": "Hubert Dreyfus",
+"en": 30163,
+"tr": null
+},
+{
+"name": "Margaret Boden",
+"page": "Margaret Boden",
+"en": 16267,
+"tr": 14000
+},
+{
+"name": "Lotfi A. Zadeh",
+"page": "Lotfi A. Zadeh",
+"en": 58717,
+"tr": 8157
+},
+{
+"name": "Edward Feigenbaum",
+"page": "Edward Feigenbaum",
+"en": 17629,
+"tr": 1924
+},
+{
+"name": "Terry Winograd",
+"page": "Terry Winograd",
+"en": 10875,
+"tr": null
+},
+{
+"name": "Karen Spärck Jones",
+"page": "Karen Spärck Jones",
+"en": 22974,
+"tr": null
+},
+{
+"name": "Barbara J. Grosz",
+"page": "Barbara J. Grosz",
+"en": 13405,
+"tr": null
+},
+{
+"name": "Alexey Ivakhnenko",
+"page": "Alexey Ivakhnenko",
+"en": 20273,
+"tr": null
+},
+{
+"name": "Seppo Linnainmaa",
+"page": "Seppo Linnainmaa",
+"en": 4804,
+"tr": null
+},
+{
+"name": "Kunihiko Fukushima",
+"page": "Kunihiko Fukushima",
+"en": 8076,
+"tr": null
+},
+{
+"name": "Paul Werbos",
+"page": "Paul Werbos",
+"en": 5180,
+"tr": null
+},
+{
+"name": "John Hopfield",
+"page": "John Hopfield",
+"en": 38264,
+"tr": 4559
+},
+{
+"name": "David Rumelhart",
+"page": "David Rumelhart",
+"en": 11940,
+"tr": 12810
+},
+{
+"name": "Ronald J. Williams",
+"page": "Ronald J. Williams",
+"en": 5720,
+"tr": null
+},
+{
+"name": "Judea Pearl",
+"page": "Judea Pearl",
+"en": 29711,
+"tr": 4255
+},
+{
+"name": "Leslie Valiant",
+"page": "Leslie Valiant",
+"en": 14390,
+"tr": 3623
+},
+{
+"name": "Vladimir Vapnik",
+"page": "Vladimir Vapnik",
+"en": 11514,
+"tr": null
+},
+{
+"name": "Geoffrey Hinton",
+"page": "Geoffrey Hinton",
+"en": 84362,
+"tr": 7182
+},
+{
+"name": "Yann LeCun",
+"page": "Yann LeCun",
+"en": 27883,
+"tr": 3694
+},
+{
+"name": "Yoshua Bengio",
+"page": "Yoshua Bengio",
+"en": 39678,
+"tr": 3495
+},
+{
+"name": "Jürgen Schmidhuber",
+"page": "Jürgen Schmidhuber",
+"en": 32854,
+"tr": null
+},
+{
+"name": "Sepp Hochreiter",
+"page": "Sepp Hochreiter",
+"en": 15825,
+"tr": null
+},
+{
+"name": "Richard S. Sutton",
+"page": "Richard S. Sutton",
+"en": 27877,
+"tr": 2292
+},
+{
+"name": "Andrew Barto",
+"page": "Andrew Barto",
+"en": 10428,
+"tr": 1613
+},
+{
+"name": "Stuart J. Russell",
+"page": "Stuart J. Russell",
+"en": 20322,
+"tr": null
+},
+{
+"name": "Daphne Koller",
+"page": "Daphne Koller",
+"en": 18418,
+"tr": 4872
+},
+{
+"name": "Cynthia Breazeal",
+"page": "Cynthia Breazeal",
+"en": 45857,
+"tr": 26531
+},
+{
+"name": "Fei-Fei Li",
+"page": "Fei-Fei Li",
+"en": 61668,
+"tr": null
+},
+{
+"name": "Demis Hassabis",
+"page": "Demis Hassabis",
+"en": 92442,
+"tr": 39885
+},
+{
+"name": "Ilya Sutskever",
+"page": "Ilya Sutskever",
+"en": 35668,
+"tr": 23809
+},
+{
+"name": "Alex Krizhevsky",
+"page": "Alex Krizhevsky",
+"en": 5289,
+"tr": null
+},
+{
+"name": "Ian Goodfellow",
+"page": "Ian Goodfellow",
+"en": 13648,
+"tr": 6674
+},
+{
+"name": "Ashish Vaswani",
+"page": "Ashish Vaswani",
+"en": 7129,
+"tr": null
+},
+{
+"name": "Timnit Gebru",
+"page": "Timnit Gebru",
+"en": 52340,
+"tr": null
+},
+{
+"name": "Joy Buolamwini",
+"page": "Joy Buolamwini",
+"en": 49380,
+"tr": null
+},
+{
+"name": "Margaret Mitchell",
+"page": "Margaret Mitchell (scientist)",
+"en": 11595,
+"tr": null
+}
+]
+}
