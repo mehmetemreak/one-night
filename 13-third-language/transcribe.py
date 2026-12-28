@@ -9,7 +9,7 @@ def bands(g):
             if not rows[r]: r+=1; continue
             e=r
             while e<135 and rows[e]: e+=1
-            s=max(1,round((e-r)/7)); top=r-s
+            h=e-r; full=h%8==0 and h%7>0; s=h//8 if full else max(1,round(h/7)); top=r if full else r-s
             if top>=0 and top+8*s<=135:
                 x0=int(np.where(p[r:e].any(0))[0][0]); k=p[top+s//2:top+8*s:s,x0+s//2::s][:8]
                 t=np.packbits(k,axis=0)[0]; ok=np.mean([32<=c<127 or c>=160 or c==0 for c in t])
