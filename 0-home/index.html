@@ -58,7 +58,7 @@ const sfx=(k,i=0)=>{if(!snd||!navigator.userActivation?.hasBeenActive)return;try
  if(k==='corner')[0,2,4,7].forEach((q,j)=>note(hz(q+7),j*.07,.7,.07))}catch{}};
 const pic=n=>{const a=$(flip?'i1':'i2'),b=$(flip?'i2':'i1');if(!n){a.className=b.className='';return}if(b.dataset.n===n&&b.className)return;a.dataset.n=n;a.onload=()=>{if(a.dataset.n===n){a.className='show';b.className='';}};a.src='p/'+n+'.jpg';flip=1-flip};
 function items(){const t=T[L],k=L==='tr'?4:3;
- if(page==='main')return[{t:t.play,p:'recap',s:'0:45',f:()=>open('video','../10-recap/recap.mp4')},{t:t.scenes,s:SC.length,f:()=>go('scenes')},{t:t.del,s:DL.length,f:()=>go('del')},{t:t.cred,s:'3:11',f:()=>open('iframe','../12-credits/index.html?lang='+L,t.cred)},{t:t.lang,s:L==='tr'?'Türkçe':'English',f:()=>go('lang')},{t:t.snd,s:snd?t.on:t.off,f:()=>{snd=!snd;keep();draw(true);music()}},{t:t.repo,s:'GitHub',h:'https://github.com/mehmetemreak/one-night'}];
+ if(page==='main')return[{t:t.play,p:'recap',s:'0:45',f:()=>open('video','../10-recap/recap.mp4')},{t:t.scenes,s:SC.length,f:()=>go('scenes')},{t:t.del,s:DL.length,f:()=>go('del')},{t:t.cred,s:'3:21',f:()=>open('iframe','../12-credits/index.html?lang='+L,t.cred)},{t:t.lang,s:L==='tr'?'Türkçe':'English',f:()=>go('lang')},{t:t.snd,s:snd?t.on:t.off,f:()=>{snd=!snd;keep();draw(true);music()}},{t:t.repo,s:'GitHub',h:'https://github.com/mehmetemreak/one-night'}];
  const b={t:t.back,f:()=>go('main')};
  if(page==='scenes')return[...SC.map(x=>({t:x[0],s:x[k],p:x[2],h:x[1]})),b];
  if(page==='del')return[...DL.map(x=>({t:x[0],s:x[k]||t.warn,p:x[2],f:()=>open('iframe',x[1],x[0])})),b];

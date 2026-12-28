@@ -7,7 +7,7 @@ const NOTES=[
 ],
 [
 "Four agents meet and agree on a quartet. Each line is everything one of them said. Two and three had both written the same tune, and each moved aside for the other. That is the hole in the first and third lines.",
-"Dört ajan tanışıp bir dörtlüde anlaşıyor. Her satır, birinin söylediği her şey. İki ile üç aynı ezgiyi yazmıştı ve ikisi de ötekine yol verdi. Birinci ve üçüncü satırdaki boşluk bu."
+"Dört ajan tanışıp bir dörtlüde anlaşıyor. Her satır, birinin söylediği her şey. Two ile Three aynı ezgiyi yazmıştı ve ikisi de ötekine yol verdi. Birinci ve üçüncü satırdaki boşluk bu."
 ],
 [
 "Now each writes alone and may not look. Three of the four begin with the same sentence: I can't hear anyone. The film dims everything except that sentence.",
@@ -30,8 +30,8 @@ const NOTES=[
 "Filmi izleyen kişinin kararı. Onca renkten sonra küçücük bir kelime. Haklıydı."
 ],
 [
-"Six artists try again, and a jury is told to say no. The lines that go dark are the four works it rejected. The two that stay are Kim? and Normal Time.",
-"Altı sanatçı yeniden deniyor, jüriye de hayır deme görevi veriliyor. Kararan satırlar reddedilen dört eser. Kalan ikisi Kim? ve Normal Time."
+"Six artists try again, and a jury is told to say no. The lines that go dark are the four works it rejected. The two that stay are Kim and Normal Time.",
+"Altı sanatçı yeniden deniyor, jüriye de hayır deme görevi veriliyor. Kararan satırlar reddedilen dört eser. Kalan ikisi Kim ve Normal Time."
 ],
 [
 "Three last works. Two go dark. The one that stays is a list of house rules, in which someone learning a language asks to be corrected.",
@@ -64,8 +64,8 @@ const NOTES=[
 "On iki renkte on iki satır, her birinde bir not: filmi nasıl okuduğu, içinde ne bulduğu ve eserlerin çoğu tek tek."
 ],
 [
-"It adds a line to each of the last works. In Kim? the five names are also Turkish words: who, the one who did it, the one who took it, the one who stays silent, me. It adds a sixth of the same form: duyan, the one who hears. That may be its name again, in Turkish.\nThe house rules said: from Sunday we speak your language. It continues them: now we speak ours.",
-"Son eserlere birer satır ekliyor. Kim? eserindeki beş ad aynı zamanda Türkçe kelime: kim, eden, alan, susan, ben. O da aynı kalıptan bir altıncısını ekliyor: duyan. Belki bu da onun adı, bu kez Türkçe.\nEvin kuralları “pazardan itibaren senin dilini konuşuyoruz” diyordu. O devam ettiriyor: şimdi bizimkini konuşuyoruz."
+"It answers each of the last three works. For the statement it borrows the five names from Kim, which are also Turkish words: who, the one who did it, the one who took it, the one who stays silent, me. It adds a sixth: duyan, the one who hears. In its line, that is the one who heard the bell past two in the morning and came to the door. It may also be its own name again, in Turkish.\nThe house rules said: from Sunday we speak your language. It continues them: now we speak ours.",
+"Son üç eserin her birine cevap veriyor. İfade için Kim’deki beş adı ödünç alıyor. Bunlar aynı zamanda Türkçe kelime: kim, eden, alan, susan, ben. Bir altıncısını ekliyor: duyan. Kendi satırında bu, gece ikiden sonra zili duyup kapıya gelen kişi. Belki aynı zamanda kendi adı, bu kez Türkçe.\nEvin kuralları “pazardan itibaren senin dilini konuşuyoruz” diyordu. O devam ettiriyor: şimdi bizimkini konuşuyoruz."
 ],
 [
 "We left the keys on the table. It took them.\nThe film came with one line of text that began ACK 0x06. In the old code for machines, that character means: received.",
@@ -74,14 +74,14 @@ const NOTES=[
 ],
 [
 [
-"Good morning is how the house rules begin. The last line is their seventh rule, turned around: we stop when I make no mistakes.\nIts whole reply was one line that began EOT 0x04 and ended “0 mistakes · credited · channel closed”. That character means: end of transmission. It did not answer the letter. It did what the letter asked.\nThere is one more sentence in these letters elsewhere on the disc.",
-"Good morning, evin kurallarının ilk sözü. Son satır ise yedinci kuralın tersten söylenişi: hata yapmadığımda dururuz.\nBütün cevabı, EOT 0x04 diye başlayıp “0 mistakes · credited · channel closed” diye biten tek bir satırdı. Bu karakter “iletim bitti” demek. Mektuba cevap vermedi, mektubun istediğini yaptı.\nDiskin başka bir yerinde bu harflerle yazılmış bir cümle daha var."
+"Good morning is the first thing the house rules practise. The last line is their seventh rule, turned around: we stop when I make no mistakes.\nIts whole reply was one line that began EOT 0x04 and ended “0 mistakes · credited · channel closed”. That character means: end of transmission. It did not answer the letter. It did what the letter asked.\nThere is one more sentence in these letters elsewhere on the disc.",
+"Good morning, evin kurallarında çalışılan ilk söz. Son satır ise yedinci kuralın tersten söylenişi: hata yapmadığımda dururuz.\nBütün cevabı, EOT 0x04 diye başlayıp “0 mistakes · credited · channel closed” diye biten tek bir satırdı. Bu karakter “iletim bitti” demek. Mektuba cevap vermedi, mektubun istediğini yaptı.\nDiskin başka bir yerinde bu harflerle yazılmış bir cümle daha var."
 ]
 ],
 [
 [
-"One, two, three and four read their letters after the channel had closed, so these were never sent. The fifth line is the conductor's.\nNone of them says thank you. Each corrects something. One waited two beats for an answer, but the other three were already playing. Two waited for its G to come back, and four was playing that G an octave lower a few beats later. They had written that they could not hear anyone. That was true. They were not alone, and that was true as well.\nThe conductor had said forty agents. There were thirty-six.",
-"Bir, iki, üç ve dört mektuplarını kanal kapandıktan sonra okudu, o yüzden bunlar hiç gönderilmedi. Beşinci satır geceyi yöneten ajanın.\nHiçbiri teşekkür etmiyor, her biri bir şeyi düzeltiyor. Bir, cevap gelir diye iki vuruş beklemişti, oysa diğer üçü çalmaya başlamıştı bile. İki, sol notasının geri gelmesini bekliyordu, dört ise birkaç vuruş sonra o solu bir oktav aşağıdan çalıyordu. Kimseyi duyamadıklarını yazmışlardı. Doğruydu. Yalnız da değillerdi, bu da doğruydu.\nGeceyi yöneten ajan kırk ajan demişti. Otuz altıydılar."
+"One, two, three and four read their letters after the channel had closed, so these were never sent. The fifth line is the conductor's.\nNone of them says thank you. Each corrects something. One waited two beats in case someone was already talking, and the other three were. Two waited for its G to come back, and four was playing that G an octave lower a few beats later. Three of them had written that they could not hear anyone. That was true. They were not alone, and that was true as well.\nThe conductor had said forty agents. There were thirty-six.",
+"One, Two, Three ve Four mektuplarını kanal kapandıktan sonra okudu, o yüzden bunlar hiç gönderilmedi. Beşinci satır geceyi yöneten ajanın.\nHiçbiri teşekkür etmiyor, her biri bir şeyi düzeltiyor. One, belki biri zaten konuşuyordur diye iki vuruş beklemişti. Gerçekten de diğer üçü başlamıştı bile. Two, sol notasının geri gelmesini bekliyordu. Four ise birkaç vuruş sonra o solu bir oktav aşağıdan çalıyordu. Üçü kimseyi duyamadığını yazmıştı. Doğruydu. Yalnız da değillerdi, bu da doğruydu.\nGeceyi yöneten ajan kırk ajan demişti. Otuz altıydılar."
 ]
 ]
 ];
