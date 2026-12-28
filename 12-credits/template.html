@@ -2,21 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Credits · One Night</title>
 <meta name="claude:search" content="Rolling end credits for One Night. The mouse wheel changes the speed. Names from the history of AI are set in the size Wikipedia gives them, and change with the language. Something waits at the end.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Archivo+Narrow:wght@500;600&display=swap">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#f1efe9;font:18px/1.4 Figtree,system-ui,sans-serif}body{overflow:hidden;touch-action:none}
-#roll{position:absolute;inset:0 0 auto;padding:0 20px;text-align:center;will-change:transform}
-h1{font:400 clamp(44px,8vw,120px)/1 'Krona One',sans-serif;margin:0;letter-spacing:-.03em}
-h2{font:600 17px/1.4 Figtree,sans-serif;color:#9d9a92;margin:32vh auto 9vh;max-width:36em}
-.a{margin:0 0 10vh}.a b{display:block;font:400 clamp(38px,6.4vw,92px)/1.05 'Krona One',sans-serif;letter-spacing:-.03em}.a i{display:block;font-style:normal;color:#9d9a92;font-size:clamp(17px,1.7vw,24px);margin:.35em 0 .1em}.a span{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1.25}
-.h p{margin:0 0 .5em;font-size:clamp(20px,2vw,28px)}
-.w p{margin:0 0 .55em;line-height:1.15}.gone{visibility:hidden}
-#and{height:100vh;display:grid;place-content:center;font-size:clamp(20px,2vw,28px);margin-top:60vh}#and b{font-weight:400;font-size:1.5em}
-#eggbox{height:100vh;display:grid;place-items:center}#egg{width:min(210px,44vw);overflow:visible;cursor:default;outline:0;touch-action:none}
-#crack path{fill:none;stroke:#3b3024;stroke-width:2.6;stroke-linejoin:bevel}
-#in{position:fixed;inset:0;background:#000}#in video{width:100%;height:100%;object-fit:contain}[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){body{overflow-y:auto;touch-action:auto}#roll{position:static;transform:none!important}}
-</style></head><body><div id="roll"></div><div id="in" hidden></div>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}
+#tv{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);aspect-ratio:16/9;display:block;filter:contrast(1.06) saturate(1.1)}
+#sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}video.x{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);aspect-ratio:16/9;background:#000}
+</style></head><body><canvas id="tv" width="720" height="480" tabindex="0" role="img"></canvas><div id="sr"></div>
 <script>
 {
 const PEOPLE=/*PEOPLE*/;
@@ -32,31 +23,46 @@ const AG=[
 [['Not on this disc','Bu diskte yok'],[['the witness','','Only What Was Seen','Yalnızca Görülen'],['the hearsay','','Only What Was Told','Yalnızca Söylenen'],['the clerk','','What Was Not Answered','Cevapsız Kalan'],['the examiner','','Cut the Rest','Gerisini Kesen']]],
 [['Conductor','Şef'],[['Claude','','Was Told to Step Back','Geri Çekilmesi Söylenen']]]];
 const HU='Yuntao Bai|Saurav Kadavath|Sandipan Kundu|Amanda Askell|Jackson Kernion|Andy Jones|Anna Chen|Anna Goldie|Azalia Mirhoseini|Cameron McKinnon|Carol Chen|Catherine Olsson|Christopher Olah|Danny Hernandez|Dawn Drain|Deep Ganguli|Dustin Li|Eli Tran-Johnson|Ethan Perez|Jamie Kerr|Jared Mueller|Jeffrey Ladish|Joshua Landau|Kamal Ndousse|Kamile Lukosuite|Liane Lovitt|Michael Sellitto|Nelson Elhage|Nicholas Schiefer|Noemi Mercado|Nova DasSarma|Robert Lasenby|Robin Larson|Sam Ringer|Scott Johnston|Shauna Kravec|Sheer El Showk|Stanislav Fort|Tamera Lanham|Timothy Telleen-Lawton|Tom Conerly|Tom Henighan|Tristan Hume|Samuel R. Bowman|Zac Hatfield-Dodds|Ben Mann|Dario Amodei|Nicholas Joseph|Sam McCandlish|Tom Brown|Jared Kaplan'.split('|');
-const as=tr?'kendi verdiği adla':'as';
-const size=b=>(Math.sqrt(b)*.158).toFixed(1); // the area of a name follows the length of its article
-const R=document.getElementById('roll');
-R.innerHTML='<div style="height:100vh;display:grid;place-content:center"><h1>One Night</h1></div>'+
-AG.map(([h,l])=>`<h2>${h[tr?1:0]}</h2>`+l.map(([n,s,e,t])=>`<div class="a"><b>${n}</b>${s?`<i>${as} “${s}”</i>`:''}<span>${tr?t:e}</span></div>`).join('')).join('')+
-`<h2>${tr?'“Constitutional AI” makalesinin yazar listesi, Anthropic, 15 Aralık 2022. Bu işte payları yok.':'From the author list of “Constitutional AI”, Anthropic, 15 December 2022. They had no part in this.'}</h2><div class="h">${HU.map(n=>`<p>${n}</p>`).join('')}</div>`+
-`<h2>${tr?'Türkçe Vikipedi’nin onlara ayırdığı yer kadar. 28 Aralık 2026.':'In the space English Wikipedia gives them. 28 December 2026.'}</h2><div class="w">${PEOPLE.map(([n,e,t])=>{const b=tr?t:e;return`<p style="font-size:${size(b||e)}px"${b?'':' class="gone" aria-hidden="true"'}>${n}</p>`}).join('')}</div>`+
-`<div id="and"><div>${'and'} <b>Mehmet Emre</b></div></div>
-<div id="eggbox"><svg id="egg" viewBox="-100 -135 200 270" tabindex="0" role="button" aria-label="${tr?'Yumurta':'Egg'}"><g id="shell"><path d="M0-128C52-128 92-34 92 32 92 92 52 128 0 128S-92 92-92 32C-92-34-52-128 0-128Z" fill="#efe4d0"/><path d="M0-128C52-128 92-34 92 32 92 92 52 128 0 128-10 128-20 127-29 124 34 112 62 70 60 14 58-44 32-100-14-126-9-127-5-128 0-128Z" fill="#d9c8ab"/><g id="crack"><path pathLength="1" d="M-90 8-66-10-48 12-24-14-6 10 14-12 36 14 56-8 72 10 91 0"/><path pathLength="1" d="M-24-14-34-44-18-62-30-88"/><path pathLength="1" d="M36 14 28 44 46 62 36 92"/><path pathLength="1" d="M14-12 26-40 12-58 34-80"/><path pathLength="1" d="M-48 12-58 40-40 58-50 84"/></g></g><g id="bits"></g></svg></div>`;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,BASE=78,and=document.getElementById('and'),egg=document.getElementById('egg');
-let y=0,v=BASE,last=performance.now(),rest=0;
-const push=k=>{v=Math.max(9,Math.min(2600,v*k))};
-addEventListener('wheel',e=>{if(calm)return;e.preventDefault();push(Math.exp(Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*.0022))},{passive:false});
-let ty=null;addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!egg.contains(e.target))ty=e.clientY});addEventListener('pointermove',e=>{if(ty===null)return;push(Math.exp((ty-e.clientY)*.008));ty=e.clientY});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>ty=null);
-addEventListener('keydown',e=>{if(e.key==='ArrowDown')push(1.35);if(e.key==='ArrowUp')push(1/1.35);if(e.key==='Escape'&&parent!==self)parent.postMessage('credits:back','*')});
-/* the egg: stay on it and it cracks; leave, and it waits */
-let on=false,c=0,open=false;const lines=[...document.querySelectorAll('#crack path')];lines.forEach(p=>p.style.strokeDasharray='1');
-egg.onpointerenter=egg.onpointerdown=()=>on=true;egg.onpointerleave=egg.onpointerup=e=>{if(e.type==='pointerleave'||e.pointerType==='touch')on=false};egg.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')on=true};egg.onkeyup=()=>on=false;egg.onblur=()=>on=false;
-function burst(){open=true;document.getElementById('shell').remove();const b=document.getElementById('bits');for(let i=0;i<26;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path'),a=i/26*6.283,r=40+i*37%50,x=Math.cos(a)*r,Y=Math.sin(a)*r*1.3,s=10+i*13%18;p.setAttribute('d',`M${x} ${Y-s}L${x+s} ${Y+s*.4}L${x-s*.8} ${Y+s*.7}Z`);p.setAttribute('fill',i%3?'#efe4d0':'#d9c8ab');b.append(p);if(!calm)p.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*620}px,${Math.sin(a)*560+260}px) rotate(${i*50}deg)`}],{duration:1500,easing:'cubic-bezier(.1,.7,.5,1)',fill:'forwards'})}
- setTimeout(()=>{const n=document.getElementById('in'),m=document.createElement('video');n.hidden=false;m.src='reply.mp4';m.controls=m.autoplay=m.playsInline=true;m.onerror=()=>m.remove();n.append(m)},calm?0:1500)}
-function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;
- if(!calm){const max=R.offsetHeight-innerHeight,a=and.offsetTop;let to=y+v*d;if(rest<1&&to>=a){to=a;rest+=d/4;v=Math.min(v,BASE*3)}y=Math.min(max,to);R.style.transform=`translateY(${-y}px)`}
- if(!open){if(on)c+=d/6.5;const k=c>.98?1:c;lines.forEach((p,i)=>p.style.strokeDashoffset=1-Math.max(0,Math.min(1,k*3-i*.45)));egg.style.transform=on&&!calm?`rotate(${Math.sin(n*.045)*(.4+c*3.2)*(Math.sin(n*.004)>-.2-c?1:0)}deg)`:'';if(c>=1)burst()}
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-window.credits={get y(){return y},set y(x){y=x},get v(){return v},get c(){return c},set c(x){c=x}};
+
+/* Everything is drawn at 720 x 480, as two interlaced fields, the way a disc holds it. Speed it up and it combs. */
+const tv=document.getElementById('tv'),out=tv.getContext('2d'),mk=()=>{const c=document.createElement('canvas');c.width=720;c.height=480;const x=c.getContext('2d');return[c,x]};
+const [fa,xa]=mk(),[fb,xb]=mk(),[odd,xo]=mk();xo.fillStyle='#000';for(let i=1;i<480;i+=2)xo.fillRect(0,i,720,1);
+const [gr,xg]=mk(),gd=xg.createImageData(720,480);for(let i=0,s=7;i<gd.data.length;i+=4){s=s*16807%2147483647;gd.data[i]=gd.data[i+1]=gd.data[i+2]=s%256;gd.data[i+3]=17}xg.putImageData(gd,0,0);
+const W=854,SE='Cinzel, "Times New Roman", serif',NA='"Archivo Narrow", "Arial Narrow", Arial, sans-serif',CR='#f3ead2',GO='#e8c46a';
+const I=[];let Y=520;const add=(h,f)=>{I.push([Y,h,f]);Y+=h};
+const tx=(c,s,x,y,font,col,al='center')=>{c.font=font;c.textAlign=al;c.textBaseline='alphabetic';c.fillStyle='#000';c.fillText(s,x+1.5,y+1.5);c.fillStyle=col;c.fillText(s,x,y)};
+const wrap=(s,n)=>s.split(' ').reduce((a,w)=>{(a[a.length-1]+' '+w).trim().length>n?a.push(w):a[a.length-1]=(a[a.length-1]+' '+w).trim();return a},['']);
+const small=(s,gap=54)=>{const l=wrap(s,62);add(l.length*22+gap,(c,y)=>l.forEach((q,i)=>tx(c,q,W/2,y+18+i*22,'italic 500 17px '+NA,GO)))};
+add(330,(c,y)=>{tx(c,'ONE NIGHT',W/2,y+60,'600 66px '+SE,CR)});
+AG.forEach(([h,l],k)=>{add(120,(c,y)=>{tx(c,h[tr?1:0],W/2,y+60,'italic 500 24px '+NA,GO);c.fillStyle=GO;c.fillRect(W/2-70,y+76,140,1.5)});
+ l.forEach(([n,s,e,t])=>add(s?168:146,(c,y)=>{tx(c,tr?t:e,W/2,y+22,'500 21px '+NA,CR);tx(c,n.toLocaleUpperCase('en'),W/2,y+78,'600 58px '+SE,CR);if(s)tx(c,(tr?'':'as ')+'“'+s+'”'+(tr?' rolünde':''),W/2,y+106,'italic 500 19px '+NA,'#b9b09a')}));add(110,()=>{})});
+small(tr?'“Constitutional AI” makalesinin yazar listesi, Anthropic, 15 Aralık 2022. Bu işte payları yok.':'From the author list of “Constitutional AI”, Anthropic, 15 December 2022. They had no part in this.');
+for(let i=0;i<HU.length;i+=2)add(32,(c,y)=>{if(HU[i+1]){tx(c,HU[i],W/2-16,y+22,'500 23px '+NA,CR,'right');tx(c,HU[i+1],W/2+16,y+22,'500 23px '+NA,CR,'left')}else tx(c,HU[i],W/2,y+22,'500 23px '+NA,CR)});
+add(190,()=>{});small(tr?'Türkçe Vikipedi’nin onlara ayırdığı yer kadar. 28 Aralık 2026.':'In the space English Wikipedia gives them. 28 December 2026.');
+PEOPLE.forEach(([n,e,t])=>{const b=tr?t:e,z=Math.sqrt(b||e)*.118;add(z*1.12+7,(c,y)=>{if(b)tx(c,n,W/2,y+z,`500 ${z.toFixed(1)}px ${NA}`,CR)})});
+add(200,()=>{});
+(tr?['Bu yapımda hiçbir ajan duymamış, görmemiş ve uyumamıştır.','Ajanlar arasındaki benzerlikler tesadüf değildir.','Kayıt yeri: tek bir gece.']:['No agent heard, saw or slept through this production.','Any resemblance between the agents is not coincidental.','Recorded on location in a single night.']).forEach(q=>add(24,(c,y)=>tx(c,q,W/2,y+17,'500 16px '+NA,'#b9b09a')));
+add(420,()=>{});let AND=Y-205;add(480,(c,y)=>{tx(c,'and',W/2,y-0,'italic 500 22px '+NA,GO);tx(c,'MEHMET EMRE',W/2,y+48,'600 44px '+SE,CR)});
+const EGG=Y+240;Y+=480;const MAX=Y-480;
+document.getElementById('sr').textContent=AG.flatMap(([h,l])=>[h[tr?1:0],...l.map(a=>a[0]+(a[1]?' as '+a[1]:'')+': '+a[tr?3:2])]).concat(HU,PEOPLE.filter(p=>!tr||p[2]).map(p=>p[0]),'and Mehmet Emre').join('. ');tv.setAttribute('aria-label',tr?'Akan jenerik':'Rolling credits');
+/* the egg, modelled once with light and speckles */
+const [eg,xe]=mk();{const c=xe;c.scale(720/W,1);c.translate(W/2,240);const p=new Path2D('M0-128C52-128 92-34 92 32 92 92 52 128 0 128S-92 92-92 32C-92-34-52-128 0-128Z');c.save();c.filter='blur(9px)';c.fillStyle='#ffffff14';c.beginPath();c.ellipse(0,133,92,15,0,0,7);c.fill();c.restore();const g=c.createRadialGradient(-34,-48,6,-6,10,150);[[0,'#fffdf4'],[.22,'#f6e9cf'],[.6,'#cfae7c'],[.86,'#6f4c26'],[1,'#2b1a0b']].forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fill(p);c.save();c.clip(p);for(let i=0,s=99;i<150;i++){s=s*16807%2147483647;const x=s%190-95,y=(s>>8)%262-131;c.fillStyle=`rgba(92,58,24,${.12+s%5*.06})`;c.beginPath();c.arc(x,y,.8+s%7*.4,0,7);c.fill()}c.restore()}
+const CK=['M-90 8-66-10-48 12-24-14-6 10 14-12 36 14 56-8 72 10 91 0','M-24-14-34-44-18-62-30-88','M36 14 28 44 46 62 36 92','M14-12 26-40 12-58 34-80','M-48 12-58 40-40 58-50 84'].map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);return[new Path2D(d),p.getTotalLength()]});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,BASE=62;let y=0,v=calm?0:BASE,last=performance.now(),rest=0,on=false,cr=0,op=0,ended=false;
+const push=k=>{if(calm){y=Math.max(0,Math.min(MAX,y+(k>1?60:-60)));return}v=Math.max(7,Math.min(2400,v*k))};
+addEventListener('wheel',e=>{e.preventDefault();push(Math.exp(Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*.0022))},{passive:false});
+const over=e=>{const r=tv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*W-W/2,Z=(e.clientY-r.top)/r.height*480-(EGG-y);return(X/96)**2+(Z/132)**2<1};
+let ty=null;addEventListener('pointerdown',e=>{on=over(e);if(e.pointerType==='touch'&&!on)ty=e.clientY});addEventListener('pointermove',e=>{if(ty!==null){push(Math.exp((ty-e.clientY)*.008));ty=e.clientY}else on=over(e)});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{ty=null;if(e.pointerType==='touch')on=false});
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();push(1.35)}if(e.key==='ArrowUp'){e.preventDefault();push(1/1.35)}if((e.key==='Enter'||e.key===' ')&&y>=MAX-1)on=true;if(e.key==='Escape'&&parent!==self)parent.postMessage('credits:back','*')});addEventListener('keyup',()=>on=false);
+function reply(){if(ended)return;ended=true;const m=document.createElement('video');m.className='x';m.src='reply.mp4';m.controls=m.autoplay=m.playsInline=true;m.onerror=()=>m.remove();document.body.append(m)}
+function field(c,at,n){c.setTransform(1,0,0,1,0,0);c.fillStyle='#060505';c.fillRect(0,0,720,480);const wv=calm?0:Math.sin(n*.0021)*.45+Math.sin(n*.0137)*.25;c.setTransform(720/W,0,0,1,wv,Math.cos(n*.0017)*.3);for(const[a,h,f]of I)if(a+h>at-90&&a-90<at+480)f(c,a-at);
+ const ey=EGG-at;if(ey<680){const k=cr>.98?1:cr;if(!op){c.save();c.translate(W/2,ey+128);if(on&&!calm)c.rotate(Math.sin(n*.045)*(.006+cr*.05)*(Math.sin(n*.004)>-.2-cr?1:0));c.translate(-W/2,-128-240);c.drawImage(eg,0,0,W,480);c.translate(W/2,240);CK.forEach(([p,l],i)=>{const q=Math.max(0,Math.min(1,k*3-i*.45));if(!q)return;c.setLineDash([l*q,999]);c.lineWidth=3.4;c.strokeStyle='#1d0f04';c.stroke(p);c.save();c.translate(1.2,1.8);c.lineWidth=1;c.strokeStyle='#fff4d8aa';c.stroke(p);c.restore()});c.setLineDash([]);if(k>.55){c.globalCompositeOperation='lighter';c.globalAlpha=(k-.55)*1.6;c.strokeStyle='#ffd36b';c.lineWidth=2;CK.forEach(([p])=>c.stroke(p));c.globalAlpha=1;c.globalCompositeOperation='source-over'}c.restore()}
+  else{const u=(n-op)/1000;c.save();c.translate(W/2,ey);for(let i=0;i<34;i++){const a=i/34*6.283,sp=230+i*47%260,x=Math.cos(a)*(40+sp*u),z=Math.sin(a)*(55+sp*u)+420*u*u,s=9+i*13%19;c.save();c.translate(x,z);c.rotate(u*(4+i%5)*(i%2?1:-1));c.scale(1,Math.cos(u*6+i));c.fillStyle=i%3?'#ead8b4':'#9c7445';c.beginPath();c.moveTo(0,-s);c.lineTo(s,s*.4);c.lineTo(-s*.8,s*.7);c.fill();c.restore()}c.restore();const f=Math.max(0,1-u*2.2);if(f){c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(255,240,200,${f})`;c.fillRect(0,0,720,480)}if(u>1.7)reply()}}}
+function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;if(!calm){let to=y+v*d;if(rest<1&&to>=AND){to=AND;rest+=d/4.5;v=Math.min(v,BASE*3)}y=Math.min(MAX,to)}
+ if(!op){if(on&&y>EGG-560)cr+=d/6.5;if(cr>=1)op=n}
+ const mv=y>=MAX||y===AND||calm?0:v/60;field(xa,y,n);field(xb,y+mv,n);xb.setTransform(1,0,0,1,0,0);xb.globalCompositeOperation='destination-in';xb.drawImage(odd,0,0);xb.globalCompositeOperation='source-over';
+ out.drawImage(fa,0,0);out.drawImage(fb,0,0);out.globalCompositeOperation='overlay';const gx=n*7919%160|0,gy=n*104729%120|0;out.drawImage(gr,-gx,-gy);out.drawImage(gr,720-gx,-gy);out.drawImage(gr,-gx,480-gy);out.drawImage(gr,720-gx,480-gy);out.globalCompositeOperation='source-over';if(!ended)requestAnimationFrame(tick)}
+Promise.race([Promise.all(['600 40px Cinzel','500 20px "Archivo Narrow"','italic 500 20px "Archivo Narrow"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]).finally(()=>{last=performance.now();requestAnimationFrame(tick)});
+window.credits={get y(){return y},set y(x){y=x},get v(){return v},set v(x){v=x},set c(x){cr=x},I,MAX,AND};
 }
 </script></body></html>
