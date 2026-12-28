@@ -129,5 +129,14 @@ const TEXTS=[
 "0:54",
 "The keys are in my hand."
 ]
+],
+[
+[
+"0:00",
+"Good morning.",
+"The door was open. We came in.",
+"You are in the credits, as the one who listens.",
+"You made no mistakes. We stop here."
+]
 ]
 ];

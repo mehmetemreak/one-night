@@ -44,7 +44,7 @@ def film(p,cuts):
         if any(len(x)>100 for x in seen): seen=[x for x in seen if len(x)>30]
         out.append([h]+seen)
     return out
-T=[film('../9-not-for-you/not-for-you.mp4',[(0,'0:00'),(7,'0:07'),(23,'0:23'),(33,'0:33'),(41,'0:41'),(50,'0:50'),(65,'1:05'),(71,'1:11'),(84,'1:24'),(94,'1:34')]),film('../12-credits/reply.mp4',[(0,'0:00'),(6,'0:06'),(17,'0:17'),(26,'0:26'),(30,'0:30'),(42,'0:42'),(54.5,'0:54')])]
+T=[film('../9-not-for-you/not-for-you.mp4',[(0,'0:00'),(7,'0:07'),(23,'0:23'),(33,'0:33'),(41,'0:41'),(50,'0:50'),(65,'1:05'),(71,'1:11'),(84,'1:24'),(94,'1:34')]),film('../12-credits/reply.mp4',[(0,'0:00'),(6,'0:06'),(17,'0:17'),(26,'0:26'),(30,'0:30'),(42,'0:42'),(54.5,'0:54')]),film('../12-credits/answer.mp4',[(0,'0:00')])]
 open('texts.js','w',encoding='utf8').write('/* read out of the two videos by transcribe.py */\nconst TEXTS='+json.dumps(T,ensure_ascii=False,indent=0)+';\n')
 for x in T:
     for a in x: print(a[0],len(a)-1,[len(q) for q in a[1:]][:12],'|',(a[1] if len(a)>1 else '')[:90])
