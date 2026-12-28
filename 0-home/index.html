@@ -30,10 +30,12 @@ li .on,li a:focus-visible,li button:focus-visible{background:var(--ink);color:va
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:800px){#screen{grid-template-columns:minmax(0,1fr);align-content:start}#disc{order:-1;width:112vw;margin:-46vw 0 0 -6vw}#hub{inset:39%}#menu{padding:22px 16px 40px}#sub{margin-bottom:18px}#list:not(.big){max-height:none}#hint{display:none}}
 @media(prefers-reduced-motion:reduce){#shine{animation:none}}
+#intro{position:fixed;inset:0;z-index:20;background:#000;color:#f1efe9;cursor:pointer;display:grid;place-content:center;padding:5vh 24px;overflow:auto}#intro h2{font:400 clamp(26px,4vw,50px)/1.1 'Krona One',sans-serif;margin:0 0 1.1em;text-align:center}#intro ol{list-style:none;margin:0;padding:0;max-width:39em;font-size:clamp(17px,1.65vw,22px)}#intro li{margin:0 0 .85em}
+#go{min-height:1.5em;margin:2em 0 0;text-align:center;color:var(--hi);font-size:clamp(17px,1.65vw,22px)}#nope{position:absolute;left:5vw;top:5vh;width:64px;opacity:0}#nope.on{animation:nope 1.1s}@keyframes nope{0%,70%{opacity:1}to{opacity:0}}#intro svg.logo{display:block;margin:auto;width:min(560px,80vw);overflow:visible}#intro .st{font:400 clamp(22px,3.4vw,44px)/1.2 'Krona One',sans-serif;text-align:center;margin:1.2em 0 0}
 </style></head><body>
 <div id="screen"><main id="menu"><h1>One Night</h1><p id="sub"></p><ul id="list"></ul><p id="hint"></p></main>
 <div id="disc" aria-hidden="true"><div id="pic"><video id="loop" src="loop.mp4" autoplay muted loop playsinline></video><img id="i1" alt=""><img id="i2" alt=""></div><div id="groove"></div><div id="shine"></div><div id="hub"></div></div></div>
-<div id="over" hidden><button id="back"></button></div><div id="idle" hidden><div id="logo">ONE NIGHT</div></div>
+<div id="intro" role="dialog" aria-modal="true" hidden></div><div id="over" hidden><button id="back"></button></div><div id="idle" hidden><div id="logo">ONE NIGHT</div></div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -61,13 +63,28 @@ function go(p){const from=page;page=p;sel=p==='main'?{scenes:1,del:2,lang:3}[fro
 function open(tag,src,name){const e=document.createElement(tag);e.src=src;e.title=name||T[L].play;if(tag==='video'){e.controls=e.autoplay=e.playsInline=true;e.onended=shut}$('over').append(e);$('over').hidden=false;$('loop').pause();busy=true;$('back').focus()}
 function shut(){if(!busy)return;$('over').lastChild.remove();$('over').hidden=true;busy=false;$('loop').play().catch(()=>{});wake();$('list').children[sel].firstChild.focus()}
 $('back').onclick=shut;
-addEventListener('keydown',e=>{const was=!$('idle').hidden;wake();if(was){e.preventDefault();return}if(e.key==='Escape'){busy?shut():page!=='main'&&go('main');return}if(busy)return;const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(sel+d+I.length)%I.length,x=$('list').children[n].firstChild;x.focus()}});
+addEventListener('keydown',e=>{if(!$('intro').hidden)return;const was=!$('idle').hidden;wake();if(was){e.preventDefault();return}if(e.key==='Escape'){busy?shut():page!=='main'&&go('main');return}if(busy)return;const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(sel+d+I.length)%I.length,x=$('list').children[n].firstChild;x.focus()}});
 /* leave it alone for 25 seconds */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function wake(){clearTimeout(idle);if(!$('idle').hidden){$('idle').hidden=true;cancelAnimationFrame(raf)}if(!calm&&!busy)idle=setTimeout(rest,25000)}
-function rest(){if(busy||document.hidden)return wake();$('idle').hidden=false;const l=$('logo'),C=['#d8ff36','#ff7a59','#7fd6ff','#ffffff','#ffb8e0'];let x=innerWidth*.3,y=innerHeight*.4,dx=140,dy=110,c=0,p=performance.now();l.style.color=C[0];
+function rest(){if(busy||document.hidden||!$('intro').hidden)return wake();$('idle').hidden=false;const l=$('logo'),C=['#d8ff36','#ff7a59','#7fd6ff','#ffffff','#ffb8e0'];let x=innerWidth*.3,y=innerHeight*.4,dx=140,dy=110,c=0,p=performance.now();l.style.color=C[0];
  const f=n=>{const s=Math.min(.05,(n-p)/1000);p=n;x+=dx*s;y+=dy*s;const w=innerWidth-l.offsetWidth,h=innerHeight-l.offsetHeight;let a=0;if(x<0||x>w){dx=x<0?140:-140;x=Math.max(0,Math.min(w,x));a++}if(y<0||y>h){dy=y<0?110:-110;y=Math.max(0,Math.min(h,y));a++}if(a){l.style.color=C[++c%5];if(a>1)blip(880,.5)}l.style.transform=`translate(${x}px,${y}px)`;raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 for(const v of['pointerdown','pointermove','wheel'])addEventListener(v,wake,{passive:true});
 draw();wake();
+/* the intro: a warning that cannot be skipped at first, then two studio logos. Once per visit. Everything it warns about is true. */
+{const D={en:{h:'Warning',l:['The music and films on this disc were made by agents that have never heard or watched them.','The tax research was done from summaries. Do not cite it.','One deleted scene implies the death of a child. It is marked.','One work lasts 58 minutes and cannot be skipped. This warning lasts six seconds.','You are allowed to dislike it. One viewer did, and it got better.'],go:'Press any key',a:'Bar Twelve Pictures',b:'A Jury of Two presents'},
+tr:{h:'Uyarı',l:['Bu diskteki müzikleri ve filmleri, onları hiç duymamış ve izlememiş ajanlar yaptı.','Vergi araştırması özetlerden yapıldı. Kaynak göstermeyin.','Silinmiş sahnelerden biri bir çocuğun ölümünü ima eder. Üzerinde yazıyor.','Eserlerden biri 58 dakika sürer ve atlanamaz. Bu uyarı altı saniye sürer.','Beğenmemek serbesttir. Bir izleyici beğenmedi ve iş düzeldi.'],go:'Bir tuşa basın',a:'Bar Twelve Pictures',b:'İki kişilik jüri sunar'}}[L];
+const N=$('intro'),esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');let seen=false,step=0,ready=false,timer;try{seen=sessionStorage.getItem('dvd-intro')==='1'}catch{}
+const tone=(f,at,l,g=.09)=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.03);v.gain.exponentialRampToValueAtTime(.0004,t+l);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+l)}catch{}};
+const finish=()=>{clearTimeout(timer);N.hidden=true;N.replaceChildren();try{sessionStorage.setItem('dvd-intro','1')}catch{}wake();$('list').children[sel].firstChild.focus({preventScroll:true})};
+function logo(k){step=k;clearTimeout(timer);const an=calm?'':'<style>.logo rect,.logo path{animation:up .5s both}@keyframes up{from{opacity:0}}</style>';
+ if(k===1){N.innerHTML=an+'<div><svg class="logo" viewBox="0 0 560 190" aria-hidden="true">'+[0,1,2,3].map(i=>{const d=`style="animation-delay:${i*.28}s"`,y=i*54;return i===1||i===2?`<rect ${d} y="${y}" width="230" height="20" fill="#f1efe9"/><rect ${d} x="330" y="${y}" width="230" height="20" fill="#f1efe9"/>`:`<rect ${d} y="${y}" width="560" height="20" fill="#f1efe9"/>`}).join('')+`</svg><p class="st">${esc(D.a)}</p></div>`;[440,587.3,659.3,698.5].forEach((f,i)=>tone(f,.05+i*.28,1.4));tone(146.8,.05,3)}
+ else{N.innerHTML=an+`<div><svg class="logo" viewBox="0 0 560 190" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<rect style="animation-delay:${i*.05}s" x="${i*97+2}" y="50" width="72" height="90" fill="none" stroke="#f1efe9" stroke-width="4"/>`+(i%2||i===4?`<path style="animation-delay:${.7+i*.2}s" d="M${i*97+2} 140L${i*97+74} 50" stroke="#d8ff36" stroke-width="6"/>`:'')).join('')}</svg><p class="st">${esc(D.b)}</p></div>`;[1,3,4,5].forEach(i=>tone(82,.7+i*.2,.25,.2))}
+ timer=setTimeout(()=>k===1?logo(2):finish(),3300)}
+const press=()=>{if(step===0){if(!ready){const n=$('nope');n.classList.remove('on');n.getBoundingClientRect();n.classList.add('on')}else logo(1)}else step===1?logo(2):finish()};
+if(!seen){N.hidden=false;N.setAttribute('aria-label',D.h);N.tabIndex=-1;
+ N.innerHTML=`<svg id="nope" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f1efe9" stroke-width="7"/><path d="M13 51 51 13" stroke="#f1efe9" stroke-width="7"/></svg><h2>${esc(D.h)}</h2><ol>${D.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p id="go" role="status"></p>`;N.focus({preventScroll:true});
+ setTimeout(()=>{ready=true;if($('go'))$('go').textContent=D.go},6000);
+ N.addEventListener('click',press);addEventListener('keydown',e=>{if(N.hidden||e.ctrlKey||e.metaKey||e.altKey||e.repeat||['Tab','Shift'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();press()},true)}}
 }
 </script></body></html>
